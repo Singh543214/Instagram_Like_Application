@@ -1,0 +1,50 @@
+import { Router } from "express";
+import UserRepository from "../repositories/UserRepository.js";
+import UserService from "../services/UserService.js";
+import UserController from "../controllers/UserController.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+import validationMiddleware from "../middleware/validationMiddleware.js";
+import { uploadSingleImage, validateImageContent } from "../middleware/uploadMiddleware.js";
+import { validateObjectIdParam } from "../validators/commonValidator.js";
+import {
+  updateProfileValidator,
+  usernameParamValidator,
+  searchUsersValidator
+} from "../validators/userValidator.js";
+
+const router = Router();
+
+const userRepository = new UserRepository();
+const userService = new UserService(userRepository);
+const userController = new UserController(userService);
+
+router.use(authMiddleware);
+
+router.get("/search", searchUsersValidator, validationMiddleware, userController.searchUsers);
+
+router.get(
+  "/username/:username",
+  usernameParamValidator,
+  validationMiddleware,
+  userController.getProfileByUsername
+);
+
+router.patch(
+  "/profile",
+  updateProfileValidator,
+  validationMiddleware,
+  userController.updateProfile
+);
+
+router.patch(
+  "/profile-image",
+  uploadSingleImage,
+  validateImageContent,
+  userController.updateProfileImage
+);
+
+router.delete("/account", userController.deleteAccount);
+
+router.get("/:id", validateObjectIdParam("id"), validationMiddleware, userController.getProfileById);
+
+export default router;

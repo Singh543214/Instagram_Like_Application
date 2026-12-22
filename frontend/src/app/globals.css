@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-input-bg: #fafafa;
+  --color-fill-soft: #f7f8fa;
+  --color-fill-nav: #f4f6f8;
+  --color-fill-search: #f1f2f4;
+  --color-fill-muted: #f2f3f5;
+  --color-fill-subtle: #f3f4f6;
+  --color-fill-btn: #efefef;
+
+  --color-border-main: #e7e7e7;
+  --color-border-card: #e8e8e8;
+  --color-border-soft: #e4e4e4;
+  --color-border-input: #dbdbdb;
+
+  --color-ink-primary: #262626;
+  --color-ink-secondary: #555555;
+  --color-ink-tertiary: #777777;
+  --color-ink-muted: #8a8a8a;
+  --color-ink-placeholder: #a0a0a0;
+  --color-ink-footer: #b0b0b0;
+
+  --color-brand-blue: #0095f6;
+  --color-brand-blue-hover: #1877f2;
+  --color-brand-blue-disabled: #b2dffc;
+  --color-chip-active-bg: #e9f4ff;
+  --color-chip-active-text: #0077cc;
+
+  --font-sans: var(--font-inter), "Inter", Arial, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #f8f9fa;
+    color: #262626;
+    font-family: var(--font-inter), "Inter", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.story-ring {
+  background: linear-gradient(45deg, #fcaf45 0%, #dd2a7b 50%, #8134af 100%);
+}
+

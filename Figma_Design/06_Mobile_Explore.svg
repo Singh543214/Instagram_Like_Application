@@ -1,6 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
-<title>Mobile – Explore</title>
-<desc>Editable social media application UI design. Shapes, labels and interface elements are native SVG elements and can be edited after importing into Figma.</desc>
-<rect x="0" y="0" width="390" height="844" rx="0" fill="#F8F9FA" stroke="none" stroke-width="1"/>
-<rect x="0" y="0" width="390" height="844" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/><text x="20" y="40" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" fill="#262626" text-anchor="start">snapspace</text><text x="360" y="39" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="500" fill="#262626" text-anchor="end">♡</text><line x1="0" y1="58" x2="390" y2="58" stroke="#E7E7E7" stroke-width="1"/><rect x="0" y="790" width="390" height="54" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/><line x1="0" y1="790" x2="390" y2="790" stroke="#E7E7E7" stroke-width="1"/><text x="38" y="824" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#777777" text-anchor="middle">⌂</text><text x="116" y="824" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#262626" text-anchor="middle">⌕</text><text x="195" y="824" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#777777" text-anchor="middle">+</text><text x="274" y="824" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#777777" text-anchor="middle">♡</text><text x="352" y="824" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#777777" text-anchor="middle">◉</text><rect x="16" y="75" width="358" height="40" rx="9" fill="#F2F3F5" stroke="none" stroke-width="1"/><text x="33" y="100" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#888888" text-anchor="start">⌕</text><text x="65" y="100" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#999999" text-anchor="start">Search</text><rect x="16" y="128" width="68" height="26" rx="13" fill="#E9F4FF" stroke="none" stroke-width="1"/><text x="50.0" y="145" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0077CC" text-anchor="middle">For you</text><rect x="91" y="128" width="78" height="26" rx="13" fill="#F3F4F6" stroke="none" stroke-width="1"/><text x="130.0" y="145" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">People</text><rect x="176" y="128" width="72" height="26" rx="13" fill="#F3F4F6" stroke="none" stroke-width="1"/><text x="212.0" y="145" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">Tags</text><rect x="16" y="174" width="174" height="174" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="151.72" cy="212.28" r="15.66" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M16 309.72 L64.72 247.07999999999998 L97.78 287.1 L134.32 234.9 L190 306.24 L190 348 L16 348 Z" fill="#9FB8A5"/><path d="M16 327.12 L76.9 281.88 L115.17999999999999 316.67999999999995 L151.72 273.18 L190 323.64 L190 348 L16 348 Z" fill="#6F8F7A"/><rect x="194" y="174" width="180" height="174" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="334.4" cy="212.28" r="15.66" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M194 309.72 L244.4 247.07999999999998 L278.6 287.1 L316.4 234.9 L374 306.24 L374 348 L194 348 Z" fill="#9FB8A5"/><path d="M194 327.12 L257.0 281.88 L296.6 316.67999999999995 L334.4 273.18 L374 323.64 L374 348 L194 348 Z" fill="#6F8F7A"/><rect x="16" y="352" width="174" height="174" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="151.72" cy="390.28" r="15.66" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M16 487.72 L64.72 425.08 L97.78 465.1 L134.32 412.9 L190 484.24 L190 526 L16 526 Z" fill="#9FB8A5"/><path d="M16 505.12 L76.9 459.88 L115.17999999999999 494.67999999999995 L151.72 451.18 L190 501.64 L190 526 L16 526 Z" fill="#6F8F7A"/><rect x="194" y="352" width="180" height="174" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="334.4" cy="390.28" r="15.66" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M194 487.72 L244.4 425.08 L278.6 465.1 L316.4 412.9 L374 484.24 L374 526 L194 526 Z" fill="#9FB8A5"/><path d="M194 505.12 L257.0 459.88 L296.6 494.67999999999995 L334.4 451.18 L374 501.64 L374 526 L194 526 Z" fill="#6F8F7A"/><rect x="16" y="530" width="174" height="174" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="151.72" cy="568.28" r="15.66" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M16 665.72 L64.72 603.08 L97.78 643.1 L134.32 590.9 L190 662.24 L190 704 L16 704 Z" fill="#9FB8A5"/><path d="M16 683.12 L76.9 637.88 L115.17999999999999 672.68 L151.72 629.18 L190 679.64 L190 704 L16 704 Z" fill="#6F8F7A"/><rect x="194" y="530" width="180" height="174" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="334.4" cy="568.28" r="15.66" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M194 665.72 L244.4 603.08 L278.6 643.1 L316.4 590.9 L374 662.24 L374 704 L194 704 Z" fill="#9FB8A5"/><path d="M194 683.12 L257.0 637.88 L296.6 672.68 L334.4 629.18 L374 679.64 L374 704 L194 704 Z" fill="#6F8F7A"/>
+  <title>Mobile – Explore</title>
+  <desc>Editable snapspace social media application UI design. Filter chips match desktop Explore.</desc>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="390" height="844" fill="#FFFFFF"/>
+
+  <!-- Top Header -->
+  <text x="20" y="38" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" fill="#262626">snapspace</text>
+  <text x="142" y="36" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#8A8A8A" letter-spacing="1.2">SOCIAL</text>
+  <line x1="0" y1="58" x2="390" y2="58" stroke="#E7E7E7" stroke-width="1"/>
+
+  <!-- Search Input -->
+  <rect x="16" y="75" width="358" height="40" rx="9" fill="#F2F3F5"/>
+  <circle cx="36" cy="94" r="6" fill="none" stroke="#888888" stroke-width="1.6"/>
+  <line x1="40.5" y1="98.5" x2="44.5" y2="102.5" stroke="#888888" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="56" y="100" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#888888">Search posts, people, places and tags</text>
+
+  <!-- Filter Chips (matching Desktop Explore: 4 chips) -->
+  <rect x="16" y="128" width="68" height="26" rx="13" fill="#E9F4FF"/>
+  <text x="50" y="145" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0077CC" text-anchor="middle">For you</text>
+  <rect x="92" y="128" width="72" height="26" rx="13" fill="#F3F4F6"/>
+  <text x="128" y="145" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">People</text>
+  <rect x="172" y="128" width="68" height="26" rx="13" fill="#F3F4F6"/>
+  <text x="206" y="145" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">Places</text>
+  <rect x="248" y="128" width="64" height="26" rx="13" fill="#F3F4F6"/>
+  <text x="280" y="145" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">Tags</text>
+
+  <!-- 2-Column Grid -->
+  <rect x="16" y="174" width="176" height="176" fill="#E8E2DC"/>
+  <circle cx="153" cy="213" r="16" fill="#F6C76B"/>
+  <path d="M16 312 L65 248 L99 289 L136 236 L192 308 L192 350 L16 350 Z" fill="#9FB8A5"/>
+  <path d="M16 329 L78 283 L116 319 L153 275 L192 325 L192 350 L16 350 Z" fill="#6F8F7A"/>
+
+  <rect x="198" y="174" width="176" height="176" fill="#E8E2DC"/>
+  <circle cx="335" cy="213" r="16" fill="#F6C76B"/>
+  <path d="M198 312 L247 248 L281 289 L318 236 L374 308 L374 350 L198 350 Z" fill="#9FB8A5"/>
+  <path d="M198 329 L260 283 L298 319 L335 275 L374 325 L374 350 L198 350 Z" fill="#6F8F7A"/>
+
+  <rect x="16" y="356" width="176" height="176" fill="#E8E2DC"/>
+  <circle cx="153" cy="395" r="16" fill="#F6C76B"/>
+  <path d="M16 494 L65 430 L99 471 L136 418 L192 490 L192 532 L16 532 Z" fill="#9FB8A5"/>
+  <path d="M16 511 L78 465 L116 501 L153 457 L192 507 L192 532 L16 532 Z" fill="#6F8F7A"/>
+
+  <rect x="198" y="356" width="176" height="176" fill="#E8E2DC"/>
+  <circle cx="335" cy="395" r="16" fill="#F6C76B"/>
+  <path d="M198 494 L247 430 L281 471 L318 418 L374 490 L374 532 L198 532 Z" fill="#9FB8A5"/>
+  <path d="M198 511 L260 465 L298 501 L335 457 L374 507 L374 532 L198 532 Z" fill="#6F8F7A"/>
+
+  <rect x="16" y="538" width="176" height="176" fill="#E8E2DC"/>
+  <circle cx="153" cy="577" r="16" fill="#F6C76B"/>
+  <path d="M16 676 L65 612 L99 653 L136 600 L192 672 L192 714 L16 714 Z" fill="#9FB8A5"/>
+  <path d="M16 693 L78 647 L116 683 L153 639 L192 689 L192 714 L16 714 Z" fill="#6F8F7A"/>
+
+  <rect x="198" y="538" width="176" height="176" fill="#E8E2DC"/>
+  <circle cx="335" cy="577" r="16" fill="#F6C76B"/>
+  <path d="M198 676 L247 612 L281 653 L318 600 L374 672 L374 714 L198 714 Z" fill="#9FB8A5"/>
+  <path d="M198 693 L260 647 L298 683 L335 639 L374 689 L374 714 L198 714 Z" fill="#6F8F7A"/>
+
+  <!-- Bottom Navbar -->
+  <rect x="0" y="790" width="390" height="54" fill="#FFFFFF"/>
+  <line x1="0" y1="790" x2="390" y2="790" stroke="#E7E7E7" stroke-width="1"/>
+  <!-- Home -->
+  <path d="M29 816 L38 808 L47 816 V826 H41 V819 H35 V826 H29 Z" fill="none" stroke="#777777" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Explore/Search (active) -->
+  <circle cx="115" cy="816" r="7" fill="none" stroke="#262626" stroke-width="2.2"/>
+  <line x1="120" y1="821" x2="125" y2="826" stroke="#262626" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Create -->
+  <rect x="186" y="808" width="18" height="18" rx="4.5" fill="none" stroke="#777777" stroke-width="1.8"/>
+  <line x1="195" y1="812.5" x2="195" y2="821.5" stroke="#777777" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="190.5" y1="817" x2="199.5" y2="817" stroke="#777777" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Notifications -->
+  <path d="M274 826 C274 826 264.5 819.5 264.5 813.8 C264.5 810.5 267.2 808.2 270.2 808.2 C272 808.2 273.3 809.2 274 810.4 C274.7 809.2 276 808.2 277.8 808.2 C280.8 808.2 283.5 810.5 283.5 813.8 C283.5 819.5 274 826 274 826 Z" fill="none" stroke="#777777" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Profile -->
+  <circle cx="352" cy="817" r="9" fill="none" stroke="#777777" stroke-width="1.8"/>
+  <circle cx="352" cy="814" r="3" fill="none" stroke="#777777" stroke-width="1.6"/>
+  <path d="M346 823.5 C347.2 820.8 349.4 819.3 352 819.3 C354.6 819.3 356.8 820.8 358 823.5" fill="none" stroke="#777777" stroke-width="1.6" stroke-linecap="round"/>
 </svg>

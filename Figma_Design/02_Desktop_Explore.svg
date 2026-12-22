@@ -1,6 +1,129 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1024" viewBox="0 0 1440 1024">
-<title>Desktop – Explore</title>
-<desc>Editable social media application UI design. Shapes, labels and interface elements are native SVG elements and can be edited after importing into Figma.</desc>
-<rect x="0" y="0" width="1440" height="1024" rx="0" fill="#F8F9FA" stroke="none" stroke-width="1"/>
-<rect x="0" y="0" width="244" height="1024" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/><line x1="243" y1="0" x2="243" y2="1024" stroke="#E7E7E7" stroke-width="1"/><text x="30" y="52" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#262626" text-anchor="start">snapspace</text><text x="31" y="78" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#8A8A8A" text-anchor="start">SOCIAL</text><text x="34" y="140" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#262626" text-anchor="start">⌂</text><text x="76" y="139" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#262626" text-anchor="start">Home</text><text x="34" y="206" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#262626" text-anchor="start">⌕</text><text x="76" y="205" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#262626" text-anchor="start">Search</text><rect x="14" y="240" width="216" height="48" rx="10" fill="#F4F6F8" stroke="none" stroke-width="1"/><text x="34" y="272" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#262626" text-anchor="start">▦</text><text x="76" y="271" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#262626" text-anchor="start">Explore</text><text x="34" y="338" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#262626" text-anchor="start">♡</text><text x="76" y="337" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#262626" text-anchor="start">Notifications</text><text x="34" y="404" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#262626" text-anchor="start">+</text><text x="76" y="403" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#262626" text-anchor="start">Create</text><text x="34" y="470" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#262626" text-anchor="start">◉</text><text x="76" y="469" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#262626" text-anchor="start">Profile</text><line x1="20" y1="865" x2="220" y2="865" stroke="#E7E7E7" stroke-width="1"/><text x="76" y="910" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#262626" text-anchor="start">Prince Kumar</text><text x="76" y="929" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A" text-anchor="start">@prince.k</text><text x="285" y="55" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#262626" text-anchor="start">Explore</text><rect x="285" y="82" width="750" height="44" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/><text x="308" y="110" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#888888" text-anchor="start">⌕</text><text x="345" y="110" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#999999" text-anchor="start">Search posts, people and tags</text><rect x="285" y="151" width="72" height="26" rx="13" fill="#E9F4FF" stroke="none" stroke-width="1"/><text x="321.0" y="168" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0077CC" text-anchor="middle">For you</text><rect x="367" y="151" width="84" height="26" rx="13" fill="#F3F4F6" stroke="none" stroke-width="1"/><text x="409.0" y="168" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">People</text><rect x="461" y="151" width="74" height="26" rx="13" fill="#F3F4F6" stroke="none" stroke-width="1"/><text x="498.0" y="168" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">Places</text><rect x="545" y="151" width="74" height="26" rx="13" fill="#F3F4F6" stroke="none" stroke-width="1"/><text x="582.0" y="168" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">Tags</text><rect x="285" y="205" width="230" height="230" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="464.4" cy="255.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M285 384.4 L349.4 301.6 L393.1 354.5 L441.4 285.5 L515 379.8 L515 435 L285 435 Z" fill="#9FB8A5"/><path d="M285 407.4 L365.5 347.6 L416.1 393.6 L464.4 336.1 L515 402.79999999999995 L515 435 L285 435 Z" fill="#6F8F7A"/><rect x="535" y="205" width="230" height="480" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="714.4" cy="310.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M535 579.4000000000001 L599.4 406.6 L643.1 517.0 L691.4 373.0 L765 569.8 L765 685 L535 685 Z" fill="#9FB8A5"/><path d="M535 627.4 L615.5 502.6 L666.1 598.5999999999999 L714.4 478.59999999999997 L765 617.8 L765 685 L535 685 Z" fill="#6F8F7A"/><rect x="785" y="205" width="230" height="230" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="964.4" cy="255.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M785 384.4 L849.4 301.6 L893.1 354.5 L941.4 285.5 L1015 379.8 L1015 435 L785 435 Z" fill="#9FB8A5"/><path d="M785 407.4 L865.5 347.6 L916.1 393.6 L964.4 336.1 L1015 402.79999999999995 L1015 435 L785 435 Z" fill="#6F8F7A"/><rect x="1035" y="205" width="230" height="230" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="1214.4" cy="255.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M1035 384.4 L1099.4 301.6 L1143.1 354.5 L1191.4 285.5 L1265 379.8 L1265 435 L1035 435 Z" fill="#9FB8A5"/><path d="M1035 407.4 L1115.5 347.6 L1166.1 393.6 L1214.4 336.1 L1265 402.79999999999995 L1265 435 L1035 435 Z" fill="#6F8F7A"/><rect x="285" y="455" width="230" height="230" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="464.4" cy="505.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M285 634.4 L349.4 551.6 L393.1 604.5 L441.4 535.5 L515 629.8 L515 685 L285 685 Z" fill="#9FB8A5"/><path d="M285 657.4 L365.5 597.6 L416.1 643.6 L464.4 586.1 L515 652.8 L515 685 L285 685 Z" fill="#6F8F7A"/><rect x="535" y="455" width="230" height="230" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="714.4" cy="505.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M535 634.4 L599.4 551.6 L643.1 604.5 L691.4 535.5 L765 629.8 L765 685 L535 685 Z" fill="#9FB8A5"/><path d="M535 657.4 L615.5 597.6 L666.1 643.6 L714.4 586.1 L765 652.8 L765 685 L535 685 Z" fill="#6F8F7A"/><rect x="785" y="455" width="230" height="480" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="964.4" cy="560.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M785 829.4000000000001 L849.4 656.6 L893.1 767.0 L941.4 623.0 L1015 819.8 L1015 935 L785 935 Z" fill="#9FB8A5"/><path d="M785 877.4 L865.5 752.6 L916.1 848.5999999999999 L964.4 728.5999999999999 L1015 867.8 L1015 935 L785 935 Z" fill="#6F8F7A"/><rect x="1035" y="455" width="230" height="230" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="1214.4" cy="505.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M1035 634.4 L1099.4 551.6 L1143.1 604.5 L1191.4 535.5 L1265 629.8 L1265 685 L1035 685 Z" fill="#9FB8A5"/><path d="M1035 657.4 L1115.5 597.6 L1166.1 643.6 L1214.4 586.1 L1265 652.8 L1265 685 L1035 685 Z" fill="#6F8F7A"/><rect x="285" y="705" width="230" height="230" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="464.4" cy="755.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M285 884.4 L349.4 801.6 L393.1 854.5 L441.4 785.5 L515 879.8 L515 935 L285 935 Z" fill="#9FB8A5"/><path d="M285 907.4 L365.5 847.6 L416.1 893.6 L464.4 836.1 L515 902.8 L515 935 L285 935 Z" fill="#6F8F7A"/><rect x="535" y="705" width="230" height="230" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="714.4" cy="755.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M535 884.4 L599.4 801.6 L643.1 854.5 L691.4 785.5 L765 879.8 L765 935 L535 935 Z" fill="#9FB8A5"/><path d="M535 907.4 L615.5 847.6 L666.1 893.6 L714.4 836.1 L765 902.8 L765 935 L535 935 Z" fill="#6F8F7A"/><rect x="785" y="705" width="230" height="230" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="964.4" cy="755.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M785 884.4 L849.4 801.6 L893.1 854.5 L941.4 785.5 L1015 879.8 L1015 935 L785 935 Z" fill="#9FB8A5"/><path d="M785 907.4 L865.5 847.6 L916.1 893.6 L964.4 836.1 L1015 902.8 L1015 935 L785 935 Z" fill="#6F8F7A"/><rect x="1035" y="705" width="230" height="230" rx="0" fill="#E8E2DC" stroke="none" stroke-width="1"/><circle cx="1214.4" cy="755.6" r="20.7" fill="#F6C76B" stroke="none" stroke-width="1"/><path d="M1035 884.4 L1099.4 801.6 L1143.1 854.5 L1191.4 785.5 L1265 879.8 L1265 935 L1035 935 Z" fill="#9FB8A5"/><path d="M1035 907.4 L1115.5 847.6 L1166.1 893.6 L1214.4 836.1 L1265 902.8 L1265 935 L1035 935 Z" fill="#6F8F7A"/>
+  <title>Desktop – Explore</title>
+  <desc>Editable snapspace social media application UI design. Non-overlapping 4-column masonry layout.</desc>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1440" height="1024" fill="#F8F9FA"/>
+
+  <!-- Left Sidebar -->
+  <rect x="0" y="0" width="244" height="1024" fill="#FFFFFF"/>
+  <line x1="243" y1="0" x2="243" y2="1024" stroke="#E7E7E7" stroke-width="1"/>
+  <text x="30" y="52" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#262626">snapspace</text>
+  <text x="31" y="72" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#8A8A8A" letter-spacing="1.5">SOCIAL</text>
+
+  <!-- Nav: Home -->
+  <path d="M32 135 L42 126 L52 135 V146 H45 V138 H39 V146 H32 Z" fill="none" stroke="#262626" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="76" y="138" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#262626">Home</text>
+
+  <!-- Nav: Search -->
+  <circle cx="41" cy="197" r="7.5" fill="none" stroke="#262626" stroke-width="1.8"/>
+  <line x1="46.5" y1="202.5" x2="52" y2="208" stroke="#262626" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="76" y="204" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#262626">Search</text>
+
+  <!-- Nav: Explore (active) -->
+  <rect x="14" y="240" width="216" height="48" rx="10" fill="#F4F6F8"/>
+  <circle cx="42" cy="264" r="9.5" fill="none" stroke="#262626" stroke-width="2"/>
+  <polygon points="46,260 40,262 38,268 44,266" fill="#262626"/>
+  <text x="76" y="270" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#262626">Explore</text>
+
+  <!-- Nav: Notifications -->
+  <path d="M42 340 C42 340 32.5 333.5 32.5 327.5 C32.5 324.2 35.1 322 38.2 322 C40 322 41.3 323 42 324.2 C42.7 323 44 322 45.8 322 C48.9 322 51.5 324.2 51.5 327.5 C51.5 333.5 42 340 42 340 Z" fill="none" stroke="#262626" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="76" y="336" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#262626">Notifications</text>
+
+  <!-- Nav: Create -->
+  <rect x="32.5" y="387.5" width="19" height="19" rx="5" fill="none" stroke="#262626" stroke-width="1.8"/>
+  <line x1="42" y1="392.5" x2="42" y2="401.5" stroke="#262626" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="37.5" y1="397" x2="46.5" y2="397" stroke="#262626" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="76" y="402" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#262626">Create</text>
+
+  <!-- Nav: Profile -->
+  <circle cx="42" cy="463" r="9.5" fill="none" stroke="#262626" stroke-width="1.8"/>
+  <circle cx="42" cy="460" r="3.2" fill="none" stroke="#262626" stroke-width="1.6"/>
+  <path d="M35.5 470 C36.8 467 39.2 465.5 42 465.5 C44.8 465.5 47.2 467 48.5 470" fill="none" stroke="#262626" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="76" y="468" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#262626">Profile</text>
+
+  <!-- Nav: Log out -->
+  <path d="M38 806 H34 C32.9 806 32 806.9 32 808 V820 C32 821.1 32.9 822 34 822 H38" fill="none" stroke="#555555" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M44 810 L49 814 L44 818" fill="none" stroke="#555555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="38" y1="814" x2="49" y2="814" stroke="#555555" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="76" y="819" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#555555">Log out</text>
+
+  <!-- Sidebar User Footer -->
+  <line x1="20" y1="865" x2="220" y2="865" stroke="#E7E7E7" stroke-width="1"/>
+  <circle cx="46" cy="914" r="19" fill="#EAC4B2" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="46" y="919" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#5B3C34" text-anchor="middle">P</text>
+  <text x="76" y="910" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#262626">Prince Kumar</text>
+  <text x="76" y="929" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#8A8A8A">@prince.k</text>
+
+  <!-- Page Header & Search -->
+  <text x="285" y="55" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#262626">Explore</text>
+  <rect x="285" y="82" width="980" height="44" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1"/>
+  <circle cx="310" cy="103" r="6.5" fill="none" stroke="#888888" stroke-width="1.6"/>
+  <line x1="314.8" y1="107.8" x2="319" y2="112" stroke="#888888" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="334" y="109" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#999999">Search posts, people, places and tags</text>
+
+  <!-- Filter Chips -->
+  <rect x="285" y="151" width="72" height="26" rx="13" fill="#E9F4FF"/>
+  <text x="321" y="168" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0077CC" text-anchor="middle">For you</text>
+  <rect x="367" y="151" width="84" height="26" rx="13" fill="#F3F4F6"/>
+  <text x="409" y="168" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">People</text>
+  <rect x="461" y="151" width="74" height="26" rx="13" fill="#F3F4F6"/>
+  <text x="498" y="168" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">Places</text>
+  <rect x="545" y="151" width="74" height="26" rx="13" fill="#F3F4F6"/>
+  <text x="582" y="168" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#525252" text-anchor="middle">Tags</text>
+
+  <!-- Masonry Grid (4 columns, 230px wide, 20px gap, zero overlaps) -->
+  <!-- Column 1 (x=285): 3 square tiles -->
+  <rect x="285" y="205" width="230" height="230" fill="#E8E2DC"/>
+  <circle cx="464" cy="256" r="21" fill="#F6C76B"/>
+  <path d="M285 384 L349 302 L393 355 L441 286 L515 380 L515 435 L285 435 Z" fill="#9FB8A5"/>
+  <path d="M285 407 L366 348 L416 394 L464 336 L515 403 L515 435 L285 435 Z" fill="#6F8F7A"/>
+
+  <rect x="285" y="455" width="230" height="230" fill="#E8E2DC"/>
+  <circle cx="464" cy="506" r="21" fill="#F6C76B"/>
+  <path d="M285 634 L349 552 L393 605 L441 536 L515 630 L515 685 L285 685 Z" fill="#9FB8A5"/>
+  <path d="M285 657 L366 598 L416 644 L464 586 L515 653 L515 685 L285 685 Z" fill="#6F8F7A"/>
+
+  <rect x="285" y="705" width="230" height="230" fill="#E8E2DC"/>
+  <circle cx="464" cy="756" r="21" fill="#F6C76B"/>
+  <path d="M285 884 L349 802 L393 855 L441 786 L515 880 L515 935 L285 935 Z" fill="#9FB8A5"/>
+  <path d="M285 907 L366 848 L416 894 L464 836 L515 903 L515 935 L285 935 Z" fill="#6F8F7A"/>
+
+  <!-- Column 2 (x=535): 1 tall tile (205..685) + 1 square tile (705..935) -->
+  <rect x="535" y="205" width="230" height="480" fill="#E8E2DC"/>
+  <circle cx="714" cy="311" r="21" fill="#F6C76B"/>
+  <path d="M535 579 L599 407 L643 517 L691 373 L765 570 L765 685 L535 685 Z" fill="#9FB8A5"/>
+  <path d="M535 627 L616 503 L666 599 L714 479 L765 618 L765 685 L535 685 Z" fill="#6F8F7A"/>
+
+  <rect x="535" y="705" width="230" height="230" fill="#E8E2DC"/>
+  <circle cx="714" cy="756" r="21" fill="#F6C76B"/>
+  <path d="M535 884 L599 802 L643 855 L691 786 L765 880 L765 935 L535 935 Z" fill="#9FB8A5"/>
+  <path d="M535 907 L616 848 L666 894 L714 836 L765 903 L765 935 L535 935 Z" fill="#6F8F7A"/>
+
+  <!-- Column 3 (x=785): 1 square tile (205..435) + 1 tall tile (455..935) -->
+  <rect x="785" y="205" width="230" height="230" fill="#E8E2DC"/>
+  <circle cx="964" cy="256" r="21" fill="#F6C76B"/>
+  <path d="M785 384 L849 302 L893 355 L941 286 L1015 380 L1015 435 L785 435 Z" fill="#9FB8A5"/>
+  <path d="M785 407 L866 348 L916 394 L964 336 L1015 403 L1015 435 L785 435 Z" fill="#6F8F7A"/>
+
+  <rect x="785" y="455" width="230" height="480" fill="#E8E2DC"/>
+  <circle cx="964" cy="561" r="21" fill="#F6C76B"/>
+  <path d="M785 829 L849 657 L893 767 L941 623 L1015 820 L1015 935 L785 935 Z" fill="#9FB8A5"/>
+  <path d="M785 877 L866 753 L916 849 L964 729 L1015 868 L1015 935 L785 935 Z" fill="#6F8F7A"/>
+
+  <!-- Column 4 (x=1035): 3 square tiles -->
+  <rect x="1035" y="205" width="230" height="230" fill="#E8E2DC"/>
+  <circle cx="1214" cy="256" r="21" fill="#F6C76B"/>
+  <path d="M1035 384 L1099 302 L1143 355 L1191 286 L1265 380 L1265 435 L1035 435 Z" fill="#9FB8A5"/>
+  <path d="M1035 407 L1116 348 L1166 394 L1214 336 L1265 403 L1265 435 L1035 435 Z" fill="#6F8F7A"/>
+
+  <rect x="1035" y="455" width="230" height="230" fill="#E8E2DC"/>
+  <circle cx="1214" cy="506" r="21" fill="#F6C76B"/>
+  <path d="M1035 634 L1099 552 L1143 605 L1191 536 L1265 630 L1265 685 L1035 685 Z" fill="#9FB8A5"/>
+  <path d="M1035 657 L1116 598 L1166 644 L1214 586 L1265 653 L1265 685 L1035 685 Z" fill="#6F8F7A"/>
+
+  <rect x="1035" y="705" width="230" height="230" fill="#E8E2DC"/>
+  <circle cx="1214" cy="756" r="21" fill="#F6C76B"/>
+  <path d="M1035 884 L1099 802 L1143 855 L1191 786 L1265 880 L1265 935 L1035 935 Z" fill="#9FB8A5"/>
+  <path d="M1035 907 L1116 848 L1166 894 L1214 836 L1265 903 L1265 935 L1035 935 Z" fill="#6F8F7A"/>
 </svg>

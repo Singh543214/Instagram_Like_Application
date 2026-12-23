@@ -330,7 +330,7 @@ Frontend implementation is divided into four sequential, end-to-end deliverable 
 | Part | Title | Backend Dependency | Status | Primary Deliverables |
 |---|---|---|---|---|
 | **Part 1** | Foundation, Design System, Auth & User Management | Backend Part 1 (`Completed`) | `Completed` | Next.js setup, design tokens, Axios + `AuthContext`, shell layout, `/login`, `/register`, `/search`, `/profile/[username]`, `EditProfileModal` |
-| **Part 2** | Posts, Home Feed, Explore & Post Detail | Backend Part 2 (`Pending`) | `Pending` | `/create`, `CreatePostForm`, `PostCard`, `PostGrid`, `/` feed, `/explore` (4 filters + masonry grid), `/post/[id]`, Profile `POSTS` tab |
+| **Part 2** | Posts, Home Feed, Explore & Post Detail | Backend Part 2 (`Pending`) | `Completed` | `/create`, `CreatePostForm`, `PostCard`, `PostGrid`, `EditPostModal`, `/` feed, `/explore` (4 filters + masonry grid), `/post/[id]`, Profile `POSTS` tab |
 | **Part 3** | Social Interactions | Backend Part 3 (`Pending`) | `Pending` | `PostActions`, `CommentSection`, `SuggestedUsers`, `UserListModal`, Follow/Unfollow toggles, Profile `SAVED` & `LIKED` tabs |
 | **Part 4** | Stories, Notifications & Final Polish | Backend Part 4 (`Pending`) | `Pending` | `StoryList` + viewer/upload modal, `NotificationItem`, `/notifications`, unread badge, responsive QA & final hardening |
 
@@ -364,7 +364,7 @@ Frontend implementation is divided into four sequential, end-to-end deliverable 
 
 ---
 
-### Part 2 – Posts, Home Feed, Explore & Post Detail (`Pending`)
+### Part 2 – Posts, Home Feed, Explore & Post Detail (`Completed`)
 
 - **Backend dependency:** Backend Part 2 (`posts` module).
 - **Goal:** Enable users to publish photo posts, browse the home feed, discover content on `/explore` with filters, view/edit/delete individual posts, and see real posts on profile pages.

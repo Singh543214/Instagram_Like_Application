@@ -69,9 +69,69 @@ export function ProfileSkeleton() {
   );
 }
 
+export function PostCardSkeleton({ count = 2 }) {
+  return (
+    <div className="space-y-6" aria-label="Loading posts">
+      {Array.from({ length: count }).map((_, index) => (
+        <div
+          key={index}
+          className="overflow-hidden rounded-xl border border-[#E8E8E8] bg-white"
+        >
+          <div className="flex items-center justify-between px-4 py-3.5">
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 animate-pulse rounded-full bg-[#EFEFEF]" />
+              <div className="space-y-1.5">
+                <div className="h-3.5 w-28 animate-pulse rounded bg-[#EFEFEF]" />
+                <div className="h-2.5 w-20 animate-pulse rounded bg-[#F3F4F6]" />
+              </div>
+            </div>
+            <div className="h-4 w-6 animate-pulse rounded bg-[#F1F2F4]" />
+          </div>
+          <div className="aspect-square w-full animate-pulse bg-[#EFEFEF] sm:aspect-[4/3]" />
+          <div className="space-y-2.5 px-4 py-4">
+            <div className="h-3.5 w-3/4 animate-pulse rounded bg-[#EFEFEF]" />
+            <div className="h-3 w-1/2 animate-pulse rounded bg-[#F3F4F6]" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function PostGridSkeleton({ count = 8, variant = "explore" }) {
+  if (variant === "profile") {
+    return (
+      <div className="grid grid-cols-3 gap-1 sm:gap-5" aria-label="Loading posts grid">
+        {Array.from({ length: count }).map((_, index) => (
+          <div
+            key={index}
+            className="aspect-square animate-pulse bg-[#EFEFEF] sm:rounded-md"
+          />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4"
+      aria-label="Loading explore grid"
+    >
+      {Array.from({ length: count }).map((_, index) => (
+        <div
+          key={index}
+          className="aspect-square animate-pulse rounded-md bg-[#EFEFEF]"
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function LoadingSkeleton({ variant = "page", count = 5 }) {
   if (variant === "users") return <UserListSkeleton count={count} />;
   if (variant === "profile") return <ProfileSkeleton />;
+  if (variant === "posts") return <PostCardSkeleton count={count} />;
+  if (variant === "grid") return <PostGridSkeleton count={count} />;
   return <PageLoader />;
 }
 

@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import env from "./config/env.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import postRoutes from "./routes/postRoutes.js";
 import { apiRateLimiter } from "./middleware/rateLimitMiddleware.js";
 import errorMiddleware, { notFoundHandler } from "./middleware/errorMiddleware.js";
 
@@ -35,13 +36,14 @@ app.get("/api/health", (_req, res) => {
     message: "snapspace API is running",
     data: {
       environment: env.nodeEnv,
-      part: 1
+      part: 2
     }
   });
 });
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/posts", postRoutes);
 
 app.use(notFoundHandler);
 app.use(errorMiddleware);

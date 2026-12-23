@@ -1,0 +1,178 @@
+import ApiError from "../utils/ApiError.js";
+import extractTags from "../utils/extractTags.js";
+import { uploadImageBuffer, deleteImage } from "../config/cloudinary.js";
+
+const DEFAULT_MEDIA_SERVICE = {
+  uploadImage: (buffer, folder) => uploadImageBuffer(buffer, folder),
+  deleteImage: (publicId) => deleteImage(publicId)
+};
+
+const getOwnerId = (post) => {
+  if (!post?.userId) return "";
+  if (typeof post.userId === "object" && post.userId._id) {
+    return post.userId._id.toString();
+  }
+  return post.userId.toString();
+};
+
+const buildPagination = (page, limit, total) => ({
+  page,
+  limit,
+  total,
+  hasMore: page * limit < total
+});
+
+class PostService {
+  constructor(postRepository, userRepository, mediaService = DEFAULT_MEDIA_SERVICE) {
+    this.postRepository = postRepository;
+    this.userRepository = userRepository;
+    this.mediaService = mediaService;
+  }
+
+  async createPost(userId, file, { caption = "", location = "", altText = "" } = {}) {
+    if (!file || !file.buffer) {
+      throw new ApiError(400, "Post image file is required");
+    }
+
+    const uploaded = await this.mediaService.uploadImage(file.buffer, "snapspace/posts");
+    const trimmedCaption = caption.trim();
+    const tags = extractTags(trimmedCaption);
+
+    return this.postRepository.create({
+      userId,
+      image: uploaded.url,
+      imagePublicId: uploaded.publicId,
+      caption: trimmedCaption,
+      location: location.trim(),
+      altText: altText.trim(),
+      tags
+    });
+  }
+
+  async getPostById(postId) {
+    const post = await this.postRepository.findByIdPopulated(postId);
+    if (!post) {
+      throw new ApiError(404, "Post not found");
+    }
+    return post;
+  }
+
+  async updatePost(postId, userId, { caption, location, altText } = {}) {
+    const post = await this.postRepository.findById(postId);
+    if (!post) {
+      throw new ApiError(404, "Post not found");
+    }
+
+    if (getOwnerId(post) !== userId.toString()) {
+      throw new ApiError(403, "You are not authorized to update this post");
+    }
+
+    const updates = {};
+
+    if (caption !== undefined) {
+      const trimmedCaption = caption.trim();
+      updates.caption = trimmedCaption;
+      updates.tags = extractTags(trimmedCaption);
+    }
+
+    if (location !== undefined) {
+      updates.location = location.trim();
+    }
+
+    if (altText !== undefined) {
+      updates.altText = altText.trim();
+    }
+
+    if (Object.keys(updates).length === 0) {
+      throw new ApiError(400, "No post fields provided to update");
+    }
+
+    return this.postRepository.updateById(postId, updates);
+  }
+
+  async deletePost(postId, userId) {
+    const post = await this.postRepository.findById(postId);
+    if (!post) {
+      throw new ApiError(404, "Post not found");
+    }
+
+    if (getOwnerId(post) !== userId.toString()) {
+      throw new ApiError(403, "You are not authorized to delete this post");
+    }
+
+    // Parts 3-4 extend post deletion to cascade delete Likes, SavedPosts,
+    // Comments, and Notifications referencing this post.
+    await this.postRepository.deleteById(postId);
+
+    if (post.imagePublicId) {
+      await this.mediaService.deleteImage(post.imagePublicId).catch(() => {});
+    }
+  }
+
+  async getUserPosts(targetUserId, { page = 1, limit = 12 } = {}) {
+    const targetUser = await this.userRepository.findById(targetUserId);
+    if (!targetUser) {
+      throw new ApiError(404, "User not found");
+    }
+
+    const { posts, total } = await this.postRepository.findByUser(targetUserId, {
+      page,
+      limit
+    });
+
+    return {
+      posts,
+      pagination: buildPagination(page, limit, total)
+    };
+  }
+
+  async getHomeFeed(userId, { page = 1, limit = 10 } = {}) {
+    // Part 3 injects FollowRepository to include followed users' IDs alongside
+    // the current user and enriches posts with like/comment counts & flags.
+    const authorIds = [userId];
+    const { posts, total } = await this.postRepository.findFeed(authorIds, {
+      page,
+      limit
+    });
+
+    return {
+      posts,
+      pagination: buildPagination(page, limit, total)
+    };
+  }
+
+  async explorePosts({ filter = "for-you", q = "", page = 1, limit = 12, currentUserId = null } = {}) {
+    const normalizedFilter = filter.toLowerCase();
+
+    if (normalizedFilter === "people") {
+      const { users, total } = await this.userRepository.search(q || "", {
+        page,
+        limit,
+        excludeUserId: currentUserId
+      });
+
+      return {
+        filter: normalizedFilter,
+        users,
+        posts: [],
+        pagination: buildPagination(page, limit, total)
+      };
+    }
+
+    const { posts, total } = await this.postRepository.explore({
+      filter: normalizedFilter,
+      q,
+      page,
+      limit
+    });
+
+    return {
+      filter: normalizedFilter,
+      posts,
+      users: [],
+      pagination: buildPagination(page, limit, total)
+    };
+  }
+}
+
+export default PostService;

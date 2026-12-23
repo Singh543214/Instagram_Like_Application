@@ -902,7 +902,7 @@ Backend implementation is divided into four sequential parts:
 - `UserService`/`UserController`/`userRoutes` (`username`, `id`, update profile, Cloudinary profile image upload, search, delete account base).
 - Express app (`src/app.js`, `GET /api/health`), server entry (`src/server.js`), and Jest/Supertest tests (`tests/auth.test.js`, `tests/user.test.js`).
 
-### Part 2 – Posts, Cloudinary Media, Explore & Home Feed (`Pending`)
+### Part 2 – Posts, Cloudinary Media, Explore & Home Feed (`Completed`)
 
 - `Post` model (with `imagePublicId`, `location`, `altText`, auto-extracted `tags`, and indexes) and `PostRepository`.
 - `PostService`, `PostController`, `postRoutes`, and `postValidator.js`.

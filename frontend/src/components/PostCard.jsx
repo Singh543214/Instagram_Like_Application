@@ -4,21 +4,21 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Bookmark,
-  Check,
   Edit3,
-  Heart,
   Link2,
-  MessageCircle,
+  Loader2,
   MoreHorizontal,
-  Send,
   Trash2
 } from "lucide-react";
+import api from "@/services/api";
 import { useAuth } from "@/context/AuthContext";
+import { getApiErrorMessage } from "@/utils/apiError";
 import { formatRelativeTime } from "@/utils/formatDate";
+import { LIMITS } from "@/utils/validators";
 import { getPostAuthor, isPostOwner, parseCaptionTokens } from "@/utils/postHelpers";
 import Avatar from "./Avatar";
 import EditPostModal from "./EditPostModal";
+import PostActions from "./PostActions";
 
 export default function PostCard({ post, onPostUpdated, onPostDeleted }) {
   const { user } = useAuth();
@@ -26,7 +26,14 @@ export default function PostCard({ post, onPostUpdated, onPostDeleted }) {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [modalMode, setModalMode] = useState(null); // "edit" | "delete" | null
-  const [copied, setCopied] = useState(false);
+  const [quickComment, setQuickComment] = useState("");
+  const [commentBusy, setCommentBusy] = useState(false);
+  const [commentError, setCommentError] = useState("");
+  const [commentCount, setCommentCount] = useState(Number(post.commentCount) || 0);
+
+  useEffect(() => {
+    setCommentCount(Number(post.commentCount) || 0);
+  }, [post._id, post.commentCount]);
 
   const author = getPostAuthor(post);
   const owner = isPostOwner(post, user);
@@ -52,11 +59,35 @@ export default function PostCard({ post, onPostUpdated, onPostDeleted }) {
     try {
       const url = `${window.location.origin}${postHref}`;
       await navigator.clipboard.writeText(url);
-      setCopied(true);
       setMenuOpen(false);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
-      setCopied(false);
+      setMenuOpen(false);
+    }
+  };
+
+  const handleQuickComment = async (event) => {
+    event.preventDefault();
+    const trimmed = quickComment.trim();
+    if (!trimmed || commentBusy) return;
+    if (trimmed.length > LIMITS.commentMax) {
+      setCommentError(`Comment must not exceed ${LIMITS.commentMax.toLocaleString()} characters.`);
+      return;
+    }
+
+    setCommentBusy(true);
+    setCommentError("");
+    try {
+      await api.post(`/posts/${encodeURIComponent(post._id)}/comments`, {
+        text: trimmed
+      });
+      const nextCount = commentCount + 1;
+      setCommentCount(nextCount);
+      setQuickComment("");
+      onPostUpdated?.({ ...post, commentCount: nextCount });
+    } catch (err) {
+      setCommentError(getApiErrorMessage(err, "Could not post comment."));
+    } finally {
+      setCommentBusy(false);
     }
   };
 
@@ -147,59 +178,13 @@ export default function PostCard({ post, onPostUpdated, onPostDeleted }) {
         />
       </Link>
 
-      {/* Action Row (Like/Save/Comment mutate in Part 3; Share copy-link active now) */}
+      {/* Action Row */}
       <div className="px-4 pt-3 pb-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4 text-[#262626]">
-            <button
-              type="button"
-              disabled
-              title="Likes connect in Part 3"
-              aria-label="Like (coming in Part 3)"
-              className="cursor-not-allowed text-[#262626]/70"
-            >
-              <Heart className="h-[22px] w-[22px]" strokeWidth={1.8} />
-            </button>
-            <Link
-              href={postHref}
-              aria-label="View post comments"
-              className="text-[#262626] transition hover:text-[#555555]"
-            >
-              <MessageCircle className="h-[22px] w-[22px]" strokeWidth={1.8} />
-            </Link>
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              aria-label="Copy post link"
-              className="inline-flex items-center gap-1 text-[#262626] transition hover:text-[#555555]"
-            >
-              {copied ? (
-                <Check className="h-[20px] w-[20px] text-emerald-600" strokeWidth={2.2} />
-              ) : (
-                <Send className="h-[20px] w-[20px]" strokeWidth={1.8} />
-              )}
-            </button>
-          </div>
-
-          <button
-            type="button"
-            disabled
-            title="Bookmarks connect in Part 3"
-            aria-label="Save (coming in Part 3)"
-            className="cursor-not-allowed text-[#262626]/70"
-          >
-            <Bookmark className="h-[22px] w-[22px]" strokeWidth={1.8} />
-          </button>
-        </div>
-
-        {/* Likes summary if provided by backend */}
-        {typeof post.likeCount === "number" && post.likeCount > 0 && (
-          <p className="mt-2.5 text-xs font-bold text-[#262626]">
-            {post.likedByPreview
-              ? `Liked by ${post.likedByPreview} and ${Math.max(post.likeCount - 1, 0)} others`
-              : `${post.likeCount} ${post.likeCount === 1 ? "like" : "likes"}`}
-          </p>
-        )}
+        <PostActions
+          post={post}
+          onPostUpdated={onPostUpdated}
+          commentHref={postHref}
+        />
 
         {/* Caption with clickable #hashtags */}
         {post.caption && (
@@ -228,10 +213,34 @@ export default function PostCard({ post, onPostUpdated, onPostDeleted }) {
           href={postHref}
           className="mt-2 block text-xs text-[#8A8A8A] transition hover:text-[#555555]"
         >
-          {typeof post.commentCount === "number" && post.commentCount > 0
-            ? `View all ${post.commentCount} comments`
+          {commentCount > 0
+            ? `View all ${commentCount} ${commentCount === 1 ? "comment" : "comments"}`
             : "View post details"}
         </Link>
+
+        {/* Quick inline comment input */}
+        <form onSubmit={handleQuickComment} className="mt-2.5 flex items-center gap-2 border-t border-[#F1F2F4] pt-2.5">
+          <input
+            type="text"
+            value={quickComment}
+            onChange={(e) => setQuickComment(e.target.value)}
+            maxLength={LIMITS.commentMax}
+            disabled={commentBusy}
+            placeholder="Add a comment…"
+            aria-label="Add a comment"
+            className="min-w-0 flex-1 bg-transparent text-xs text-[#262626] placeholder:text-[#A0A0A0] outline-none"
+          />
+          {quickComment.trim().length > 0 && (
+            <button
+              type="submit"
+              disabled={commentBusy}
+              className="shrink-0 text-xs font-bold text-[#0095F6] transition hover:text-[#1877F2] disabled:opacity-60"
+            >
+              {commentBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Post"}
+            </button>
+          )}
+        </form>
+        {commentError && <p className="mt-1 text-[11px] text-red-600">{commentError}</p>}
       </div>
 
       {owner && (

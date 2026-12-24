@@ -6,22 +6,19 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
   ArrowLeft,
-  Bookmark,
-  Check,
   Edit3,
-  Heart,
   Link2,
   MapPin,
-  MessageCircle,
   MoreHorizontal,
-  Send,
   Trash2
 } from "lucide-react";
 import api from "@/services/api";
 import AppShell from "@/components/AppShell";
 import Avatar from "@/components/Avatar";
+import CommentSection from "@/components/CommentSection";
 import EditPostModal from "@/components/EditPostModal";
 import ErrorMessage from "@/components/ErrorMessage";
+import PostActions from "@/components/PostActions";
 import { useAuth } from "@/context/AuthContext";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { formatRelativeTime } from "@/utils/formatDate";
@@ -32,6 +29,7 @@ function PostDetailContent() {
   const router = useRouter();
   const { user } = useAuth();
   const menuRef = useRef(null);
+  const commentInputRef = useRef(null);
 
   const postId = Array.isArray(params?.id) ? params.id[0] : params?.id || "";
 
@@ -40,7 +38,6 @@ function PostDetailContent() {
   const [error, setError] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [modalMode, setModalMode] = useState(null); // "edit" | "delete" | null
-  const [copied, setCopied] = useState(false);
 
   const fetchPost = useCallback(async () => {
     if (!postId) return;
@@ -76,13 +73,15 @@ function PostDetailContent() {
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
       setMenuOpen(false);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
-      setCopied(false);
+      setMenuOpen(false);
     }
   };
+
+  const handleCommentCountChange = useCallback((nextTotal) => {
+    setPost((prev) => (prev ? { ...prev, commentCount: nextTotal } : prev));
+  }, []);
 
   if (loading) {
     return (
@@ -268,69 +267,24 @@ function PostDetailContent() {
               </div>
             )}
 
-            {/* Part 3 comments mount area */}
-            <div className="rounded-xl border border-dashed border-[#E4E4E4] bg-[#FAFAFA] px-4 py-6 text-center text-xs text-[#8A8A8A]">
-              Comments CRUD connects here in <strong>Part 3</strong>.
-            </div>
+            <CommentSection
+              postId={post._id}
+              isPostOwner={owner}
+              inputRef={commentInputRef}
+              onCountChange={handleCommentCountChange}
+            />
           </div>
 
           {/* Actions footer */}
           <div className="border-t border-[#E7E7E7] px-4 py-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4 text-[#262626]">
-                <button
-                  type="button"
-                  disabled
-                  title="Likes connect in Part 3"
-                  aria-label="Like (coming in Part 3)"
-                  className="cursor-not-allowed text-[#262626]/70"
-                >
-                  <Heart className="h-[22px] w-[22px]" strokeWidth={1.8} />
-                </button>
-                <button
-                  type="button"
-                  disabled
-                  title="Comments connect in Part 3"
-                  aria-label="Comment (coming in Part 3)"
-                  className="cursor-not-allowed text-[#262626]/70"
-                >
-                  <MessageCircle className="h-[22px] w-[22px]" strokeWidth={1.8} />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopyLink}
-                  aria-label="Copy post link"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#262626] transition hover:text-[#555555]"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-[18px] w-[18px] text-emerald-600" strokeWidth={2.2} />
-                      <span className="text-emerald-600">Copied!</span>
-                    </>
-                  ) : (
-                    <Send className="h-[20px] w-[20px]" strokeWidth={1.8} />
-                  )}
-                </button>
-              </div>
-
-              <button
-                type="button"
-                disabled
-                title="Bookmarks connect in Part 3"
-                aria-label="Save (coming in Part 3)"
-                className="cursor-not-allowed text-[#262626]/70"
-              >
-                <Bookmark className="h-[22px] w-[22px]" strokeWidth={1.8} />
-              </button>
-            </div>
-
-            {typeof post.likeCount === "number" && (
-              <p className="mt-2.5 text-xs font-bold text-[#262626]">
-                {post.likeCount} {post.likeCount === 1 ? "like" : "likes"}
-              </p>
-            )}
+            <PostActions
+              post={post}
+              onPostUpdated={(updated) => setPost((prev) => ({ ...prev, ...updated }))}
+              onCommentClick={() => commentInputRef.current?.focus()}
+              showCopiedLabel
+            />
             {relativeTime && (
-              <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-[#8A8A8A]">
+              <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wide text-[#8A8A8A]">
                 {relativeTime}
               </p>
             )}

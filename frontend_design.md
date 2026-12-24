@@ -331,7 +331,7 @@ Frontend implementation is divided into four sequential, end-to-end deliverable 
 |---|---|---|---|---|
 | **Part 1** | Foundation, Design System, Auth & User Management | Backend Part 1 (`Completed`) | `Completed` | Next.js setup, design tokens, Axios + `AuthContext`, shell layout, `/login`, `/register`, `/search`, `/profile/[username]`, `EditProfileModal` |
 | **Part 2** | Posts, Home Feed, Explore & Post Detail | Backend Part 2 (`Pending`) | `Completed` | `/create`, `CreatePostForm`, `PostCard`, `PostGrid`, `EditPostModal`, `/` feed, `/explore` (4 filters + masonry grid), `/post/[id]`, Profile `POSTS` tab |
-| **Part 3** | Social Interactions | Backend Part 3 (`Pending`) | `Pending` | `PostActions`, `CommentSection`, `SuggestedUsers`, `UserListModal`, Follow/Unfollow toggles, Profile `SAVED` & `LIKED` tabs |
+| **Part 3** | Social Interactions | Backend Part 3 (`Pending`) | `Completed` | `FollowButton`, `PostActions`, `CommentSection`, `SuggestedUsers`, `UserListModal`, Follow/Unfollow toggles, Profile `SAVED` & `LIKED` tabs |
 | **Part 4** | Stories, Notifications & Final Polish | Backend Part 4 (`Pending`) | `Pending` | `StoryList` + viewer/upload modal, `NotificationItem`, `/notifications`, unread badge, responsive QA & final hardening |
 
 ---
@@ -398,7 +398,7 @@ Frontend implementation is divided into four sequential, end-to-end deliverable 
 
 ---
 
-### Part 3 – Social Interactions (`Pending`)
+### Part 3 – Social Interactions (`Completed`)
 
 - **Backend dependency:** Backend Part 3 (`likes`, `savedPosts`, `comments`, `follows`, `suggestions`, enriched profile & feed counts).
 - **Goal:** Add full engagement and social graph features across feed cards, post detail pages, search results, and user profiles with optimistic/responsive UI feedback.

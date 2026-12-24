@@ -7,6 +7,7 @@ import api from "@/services/api";
 import AppShell from "@/components/AppShell";
 import Avatar from "@/components/Avatar";
 import PostCard from "@/components/PostCard";
+import SuggestedUsers from "@/components/SuggestedUsers";
 import ErrorMessage from "@/components/ErrorMessage";
 import { PostCardSkeleton } from "@/components/LoadingSkeleton";
 import { useAuth } from "@/context/AuthContext";
@@ -166,21 +167,7 @@ function HomeContent() {
           </div>
         )}
 
-        <div className="mt-8">
-          <h3 className="text-[13px] font-bold text-[#777777]">Suggested for you</h3>
-          <div className="mt-3 rounded-xl border border-[#E8E8E8] bg-white px-4 py-5 text-xs leading-relaxed text-[#8A8A8A]">
-            Follow suggestions connect once the Follow module lands in <strong>Part 3</strong>.
-            In the meantime, you can{" "}
-            <Link href="/search" className="font-semibold text-[#0095F6] hover:underline">
-              search users
-            </Link>{" "}
-            or{" "}
-            <Link href="/explore" className="font-semibold text-[#0095F6] hover:underline">
-              explore posts
-            </Link>
-            .
-          </div>
-        </div>
+        <SuggestedUsers />
 
         <p className="mt-8 text-[10px] font-medium tracking-wider text-[#B0B0B0]">
           © 2026 SNAPSPACE

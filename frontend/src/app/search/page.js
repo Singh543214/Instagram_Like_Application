@@ -7,13 +7,16 @@ import { Search, Users } from "lucide-react";
 import api from "@/services/api";
 import AppShell from "@/components/AppShell";
 import Avatar from "@/components/Avatar";
+import FollowButton from "@/components/FollowButton";
 import SearchBar from "@/components/SearchBar";
 import ErrorMessage from "@/components/ErrorMessage";
 import { UserListSkeleton } from "@/components/LoadingSkeleton";
+import { useAuth } from "@/context/AuthContext";
 import { useDebounce } from "@/hooks/useDebounce";
 import { getApiErrorMessage } from "@/utils/apiError";
 
 function SearchContent() {
+  const { user: currentUser } = useAuth();
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get("q") || "";
 
@@ -25,6 +28,7 @@ function SearchContent() {
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
 
   const fetchUsers = useCallback(async (searchTerm, page = 1, append = false) => {
@@ -124,37 +128,51 @@ function SearchContent() {
 
       {!error && !loading && users.length > 0 && (
         <div className="space-y-3">
-          {users.map((item) => (
-            <div
-              key={item._id}
-              className="flex items-center justify-between gap-4 rounded-xl border border-[#E8E8E8] bg-white px-4 py-3 transition hover:border-[#DBDBDB]"
-            >
-              <Link
-                href={`/profile/${item.username}`}
-                className="flex min-w-0 flex-1 items-center gap-3"
-              >
-                <Avatar
-                  src={item.profileImage}
-                  name={item.fullName}
-                  username={item.username}
-                  size="md"
-                />
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#262626]">
-                    {item.username}
-                  </p>
-                  <p className="truncate text-xs text-[#8A8A8A]">{item.fullName}</p>
-                </div>
-              </Link>
+          {actionError && <ErrorMessage message={actionError} />}
 
-              <Link
-                href={`/profile/${item.username}`}
-                className="shrink-0 rounded-lg bg-[#EFEFEF] px-3.5 py-1.5 text-xs font-semibold text-[#262626] transition hover:bg-[#E4E4E4]"
+          {users.map((item) => {
+            const isSelf = currentUser?._id && String(currentUser._id) === String(item._id);
+            return (
+              <div
+                key={item._id}
+                className="flex items-center justify-between gap-4 rounded-xl border border-[#E8E8E8] bg-white px-4 py-3 transition hover:border-[#DBDBDB]"
               >
-                View profile
-              </Link>
-            </div>
-          ))}
+                <Link
+                  href={`/profile/${item.username}`}
+                  className="flex min-w-0 flex-1 items-center gap-3"
+                >
+                  <Avatar
+                    src={item.profileImage}
+                    name={item.fullName}
+                    username={item.username}
+                    size="md"
+                  />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-[#262626]">
+                      {item.username}
+                    </p>
+                    <p className="truncate text-xs text-[#8A8A8A]">{item.fullName}</p>
+                  </div>
+                </Link>
+
+                {!isSelf && (
+                  <FollowButton
+                    userId={item._id}
+                    initialIsFollowing={Boolean(item.isFollowing)}
+                    variant="compact"
+                    onError={setActionError}
+                    onToggle={(nextState) => {
+                      setUsers((prev) =>
+                        prev.map((u) =>
+                          u._id === item._id ? { ...u, isFollowing: nextState } : u
+                        )
+                      );
+                    }}
+                  />
+                )}
+              </div>
+            );
+          })}
 
           {pagination?.hasMore && (
             <div className="pt-2 text-center">

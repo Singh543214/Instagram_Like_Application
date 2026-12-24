@@ -3,14 +3,18 @@
 import { useState } from "react";
 import { Check, Link2, Settings } from "lucide-react";
 import Avatar from "./Avatar";
+import FollowButton from "./FollowButton";
 import { formatCount } from "@/utils/formatDate";
 
 export default function ProfileHeader({
   profile,
   isOwnProfile,
-  onEditClick
+  onEditClick,
+  onFollowToggle,
+  onOpenUserList
 }) {
   const [copied, setCopied] = useState(false);
+  const [followError, setFollowError] = useState("");
 
   const handleShareProfile = async () => {
     try {
@@ -55,14 +59,22 @@ export default function ProfileHeader({
             <p>
               <span className="font-bold text-[#262626]">{formatCount(postsCount)}</span> posts
             </p>
-            <p>
+            <button
+              type="button"
+              onClick={() => onOpenUserList?.("followers")}
+              className="text-left hover:underline"
+            >
               <span className="font-bold text-[#262626]">{formatCount(followersCount)}</span>{" "}
               followers
-            </p>
-            <p>
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenUserList?.("following")}
+              className="text-left hover:underline"
+            >
               <span className="font-bold text-[#262626]">{formatCount(followingCount)}</span>{" "}
               following
-            </p>
+            </button>
           </div>
         </div>
       </div>
@@ -105,14 +117,12 @@ export default function ProfileHeader({
             </>
           ) : (
             <>
-              <button
-                type="button"
-                disabled
-                title="Follow functionality connects in Part 3"
-                className="inline-flex h-[34px] cursor-not-allowed items-center rounded-lg bg-[#B2DFFC] px-5 text-[13px] font-semibold text-white"
-              >
-                Follow
-              </button>
+              <FollowButton
+                userId={profile._id}
+                initialIsFollowing={Boolean(profile.isFollowing)}
+                onToggle={onFollowToggle}
+                onError={setFollowError}
+              />
               <button
                 type="button"
                 onClick={handleShareProfile}
@@ -137,14 +147,22 @@ export default function ProfileHeader({
             <span className="font-bold">{formatCount(postsCount)}</span>{" "}
             <span className="text-[#555555]">posts</span>
           </p>
-          <p>
+          <button
+            type="button"
+            onClick={() => onOpenUserList?.("followers")}
+            className="transition hover:opacity-75"
+          >
             <span className="font-bold">{formatCount(followersCount)}</span>{" "}
             <span className="text-[#555555]">followers</span>
-          </p>
-          <p>
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenUserList?.("following")}
+            className="transition hover:opacity-75"
+          >
             <span className="font-bold">{formatCount(followingCount)}</span>{" "}
             <span className="text-[#555555]">following</span>
-          </p>
+          </button>
         </div>
 
         {/* Name & Bio */}
@@ -182,14 +200,14 @@ export default function ProfileHeader({
             </>
           ) : (
             <>
-              <button
-                type="button"
-                disabled
-                title="Follow functionality connects in Part 3"
-                className="flex h-8 cursor-not-allowed items-center justify-center rounded-lg bg-[#B2DFFC] text-[13px] font-semibold text-white"
-              >
-                Follow
-              </button>
+              <FollowButton
+                userId={profile._id}
+                initialIsFollowing={Boolean(profile.isFollowing)}
+                variant="compact"
+                onToggle={onFollowToggle}
+                onError={setFollowError}
+                className="w-full"
+              />
               <button
                 type="button"
                 onClick={handleShareProfile}
@@ -200,6 +218,8 @@ export default function ProfileHeader({
             </>
           )}
         </div>
+
+        {followError && <p className="mt-2 text-xs text-red-600">{followError}</p>}
       </div>
     </section>
   );

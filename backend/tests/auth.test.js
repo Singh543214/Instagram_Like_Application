@@ -121,7 +121,7 @@ describe("Health & Utility Checks", () => {
     const res = await request(app).get("/api/health");
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
-    expect(res.body.data.part).toBe(2);
+    expect(res.body.data.part).toBe(3);
   });
 
   it("extractTags returns unique lowercased hashtags", () => {

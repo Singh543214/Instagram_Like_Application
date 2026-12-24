@@ -8,12 +8,15 @@ class UserController {
   }
 
   getProfileByUsername = asyncHandler(async (req, res) => {
-    const user = await this.userService.getProfileByUsername(req.params.username);
+    const user = await this.userService.getProfileByUsername(
+      req.params.username,
+      req.user._id
+    );
     return new ApiResponse(200, "User profile fetched successfully", { user }).send(res);
   });
 
   getProfileById = asyncHandler(async (req, res) => {
-    const user = await this.userService.getProfileById(req.params.id);
+    const user = await this.userService.getProfileById(req.params.id, req.user._id);
     return new ApiResponse(200, "User profile fetched successfully", { user }).send(res);
   });
 
@@ -41,6 +44,26 @@ class UserController {
       currentUserId: req.user._id
     });
     return new ApiResponse(200, "Users fetched successfully", result).send(res);
+  });
+
+  getSuggestions = asyncHandler(async (req, res) => {
+    const limit = Math.min(Math.max(Number(req.query.limit) || 5, 1), 20);
+    const result = await this.userService.getSuggestions(req.user._id, { limit });
+    return new ApiResponse(200, "Suggestions fetched successfully", result).send(res);
+  });
+
+  getSavedPosts = asyncHandler(async (req, res) => {
+    const page = Number(req.query.page) || 1;
+    const limit = Number(req.query.limit) || 12;
+    const result = await this.userService.getSavedPosts(req.user._id, { page, limit });
+    return new ApiResponse(200, "Saved posts fetched successfully", result).send(res);
+  });
+
+  getLikedPosts = asyncHandler(async (req, res) => {
+    const page = Number(req.query.page) || 1;
+    const limit = Number(req.query.limit) || 12;
+    const result = await this.userService.getLikedPosts(req.user._id, { page, limit });
+    return new ApiResponse(200, "Liked posts fetched successfully", result).send(res);
   });
 
   deleteAccount = asyncHandler(async (req, res) => {

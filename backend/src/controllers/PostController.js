@@ -41,12 +41,16 @@ class PostController {
   getUserPosts = asyncHandler(async (req, res) => {
     const page = Number(req.query.page) || 1;
     const limit = Number(req.query.limit) || 12;
-    const result = await this.postService.getUserPosts(req.params.userId, { page, limit });
+    const result = await this.postService.getUserPosts(req.params.userId, {
+      page,
+      limit,
+      currentUserId: req.user._id
+    });
     return new ApiResponse(200, "User posts fetched successfully", result).send(res);
   });
 
   getPostById = asyncHandler(async (req, res) => {
-    const post = await this.postService.getPostById(req.params.id);
+    const post = await this.postService.getPostById(req.params.id, req.user._id);
     return new ApiResponse(200, "Post fetched successfully", { post }).send(res);
   });
 

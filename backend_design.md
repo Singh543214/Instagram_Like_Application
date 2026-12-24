@@ -911,7 +911,7 @@ Backend implementation is divided into four sequential parts:
 - Home feed base (`GET /posts/feed` with pagination; extended with `Follow` authors and interaction counts in Part 3).
 - Automated tests (`tests/post.test.js`).
 
-### Part 3 – Social Interactions (`Pending`)
+### Part 3 – Social Interactions (`Completed`)
 
 - `Like`, `SavedPost` (bookmark), `Comment`, and `Follow` models, repositories, services, controllers, routes, and validators (`commentValidator.js`, `followValidator.js`).
 - Home feed and single-post enrichment (`authorIds` from `Follow` + self, `likeCount`, `commentCount`, `isLiked`, `isSaved`, `likedByPreview`).

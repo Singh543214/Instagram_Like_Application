@@ -1,6 +1,10 @@
 import { Router } from "express";
 import PostRepository from "../repositories/PostRepository.js";
 import UserRepository from "../repositories/UserRepository.js";
+import FollowRepository from "../repositories/FollowRepository.js";
+import LikeRepository from "../repositories/LikeRepository.js";
+import SavedPostRepository from "../repositories/SavedPostRepository.js";
+import CommentRepository from "../repositories/CommentRepository.js";
 import PostService from "../services/PostService.js";
 import PostController from "../controllers/PostController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
@@ -21,7 +25,16 @@ const router = Router();
 
 const postRepository = new PostRepository();
 const userRepository = new UserRepository();
-const postService = new PostService(postRepository, userRepository);
+const followRepository = new FollowRepository();
+const likeRepository = new LikeRepository();
+const savedPostRepository = new SavedPostRepository();
+const commentRepository = new CommentRepository();
+const postService = new PostService(postRepository, userRepository, undefined, {
+  followRepository,
+  likeRepository,
+  savedPostRepository,
+  commentRepository
+});
 const postController = new PostController(postService);
 
 router.use(authMiddleware);

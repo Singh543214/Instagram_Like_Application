@@ -7,6 +7,10 @@ import env from "./config/env.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import postRoutes from "./routes/postRoutes.js";
+import likeRoutes from "./routes/likeRoutes.js";
+import savedPostRoutes from "./routes/savedPostRoutes.js";
+import commentRoutes from "./routes/commentRoutes.js";
+import followRoutes from "./routes/followRoutes.js";
 import { apiRateLimiter } from "./middleware/rateLimitMiddleware.js";
 import errorMiddleware, { notFoundHandler } from "./middleware/errorMiddleware.js";
 
@@ -36,14 +40,18 @@ app.get("/api/health", (_req, res) => {
     message: "snapspace API is running",
     data: {
       environment: env.nodeEnv,
-      part: 2
+      part: 3
     }
   });
 });
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/users", followRoutes);
 app.use("/api/posts", postRoutes);
+app.use("/api/posts", likeRoutes);
+app.use("/api/posts", savedPostRoutes);
+app.use("/api", commentRoutes);
 
 app.use(notFoundHandler);
 app.use(errorMiddleware);

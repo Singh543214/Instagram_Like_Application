@@ -1,5 +1,6 @@
 import ApiError from "../utils/ApiError.js";
 import extractTags from "../utils/extractTags.js";
+import enrichPosts from "../utils/enrichPosts.js";
 import { uploadImageBuffer, deleteImage } from "../config/cloudinary.js";
 
 const DEFAULT_MEDIA_SERVICE = {
@@ -23,10 +24,19 @@ const buildPagination = (page, limit, total) => ({
 });
 
 class PostService {
-  constructor(postRepository, userRepository, mediaService = DEFAULT_MEDIA_SERVICE) {
+  constructor(
+    postRepository,
+    userRepository,
+    mediaService = DEFAULT_MEDIA_SERVICE,
+    socialDeps = {}
+  ) {
     this.postRepository = postRepository;
     this.userRepository = userRepository;
     this.mediaService = mediaService;
+    this.followRepository = socialDeps.followRepository || null;
+    this.likeRepository = socialDeps.likeRepository || null;
+    this.savedPostRepository = socialDeps.savedPostRepository || null;
+    this.commentRepository = socialDeps.commentRepository || null;
   }
 
   async createPost(userId, file, { caption = "", location = "", altText = "" } = {}) {
@@ -49,12 +59,19 @@ class PostService {
     });
   }
 
-  async getPostById(postId) {
+  async getPostById(postId, currentUserId = null) {
     const post = await this.postRepository.findByIdPopulated(postId);
     if (!post) {
       throw new ApiError(404, "Post not found");
     }
-    return post;
+
+    const [enriched] = await enrichPosts([post], currentUserId, {
+      likeRepository: this.likeRepository,
+      savedPostRepository: this.savedPostRepository,
+      commentRepository: this.commentRepository
+    });
+
+    return enriched;
   }
 
   async updatePost(postId, userId, { caption, location, altText } = {}) {
@@ -109,15 +126,21 @@ class PostService {
     }
   }
 
-  async getUserPosts(targetUserId, { page = 1, limit = 12 } = {}) {
+  async getUserPosts(targetUserId, { page = 1, limit = 12, currentUserId = null } = {}) {
     const targetUser = await this.userRepository.findById(targetUserId);
     if (!targetUser) {
       throw new ApiError(404, "User not found");
     }
 
-    const { posts, total } = await this.postRepository.findByUser(targetUserId, {
+    const { posts: rawPosts, total } = await this.postRepository.findByUser(targetUserId, {
       page,
       limit
+    });
+
+    const posts = await enrichPosts(rawPosts, currentUserId, {
+      likeRepository: this.likeRepository,
+      savedPostRepository: this.savedPostRepository,
+      commentRepository: this.commentRepository
     });
 
     return {
@@ -127,12 +150,20 @@ class PostService {
   }
 
   async getHomeFeed(userId, { page = 1, limit = 10 } = {}) {
-    // Part 3 injects FollowRepository to include followed users' IDs alongside
-    // the current user and enriches posts with like/comment counts & flags.
-    const authorIds = [userId];
-    const { posts, total } = await this.postRepository.findFeed(authorIds, {
+    const followingIds = this.followRepository
+      ? await this.followRepository.getFollowingIds(userId)
+      : [];
+
+    const authorIds = [...followingIds, userId];
+    const { posts: rawPosts, total } = await this.postRepository.findFeed(authorIds, {
       page,
       limit
+    });
+
+    const posts = await enrichPosts(rawPosts, userId, {
+      likeRepository: this.likeRepository,
+      savedPostRepository: this.savedPostRepository,
+      commentRepository: this.commentRepository
     });
 
     return {
@@ -145,11 +176,23 @@ class PostService {
     const normalizedFilter = filter.toLowerCase();
 
     if (normalizedFilter === "people") {
-      const { users, total } = await this.userRepository.search(q || "", {
+      const { users: rawUsers, total } = await this.userRepository.search(q || "", {
         page,
         limit,
         excludeUserId: currentUserId
       });
+
+      let users = rawUsers;
+      if (this.followRepository && currentUserId && rawUsers.length > 0) {
+        const followingSet = await this.followRepository.getFollowStatusSet(
+          currentUserId,
+          rawUsers.map((u) => u._id)
+        );
+        users = rawUsers.map((u) => ({
+          ...u,
+          isFollowing: followingSet.has(u._id.toString())
+        }));
+      }
 
       return {
         filter: normalizedFilter,
@@ -159,11 +202,17 @@ class PostService {
       };
     }
 
-    const { posts, total } = await this.postRepository.explore({
+    const { posts: rawPosts, total } = await this.postRepository.explore({
       filter: normalizedFilter,
       q,
       page,
       limit
+    });
+
+    const posts = await enrichPosts(rawPosts, currentUserId, {
+      likeRepository: this.likeRepository,
+      savedPostRepository: this.savedPostRepository,
+      commentRepository: this.commentRepository
     });
 
     return {

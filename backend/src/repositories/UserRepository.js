@@ -63,6 +63,17 @@ class UserRepository {
     return { users, total };
   }
 
+  async findSuggestions({ excludeUserIds = [], limit = 5 } = {}) {
+    const filter =
+      excludeUserIds.length > 0 ? { _id: { $nin: excludeUserIds } } : {};
+
+    return User.find(filter)
+      .select("fullName username profileImage bio")
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .lean();
+  }
+
   async updateById(userId, updates) {
     return User.findByIdAndUpdate(
       userId,

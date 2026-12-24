@@ -1,11 +1,19 @@
 import { Router } from "express";
 import UserRepository from "../repositories/UserRepository.js";
+import PostRepository from "../repositories/PostRepository.js";
+import FollowRepository from "../repositories/FollowRepository.js";
+import LikeRepository from "../repositories/LikeRepository.js";
+import SavedPostRepository from "../repositories/SavedPostRepository.js";
+import CommentRepository from "../repositories/CommentRepository.js";
 import UserService from "../services/UserService.js";
 import UserController from "../controllers/UserController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import validationMiddleware from "../middleware/validationMiddleware.js";
 import { uploadSingleImage, validateImageContent } from "../middleware/uploadMiddleware.js";
-import { validateObjectIdParam } from "../validators/commonValidator.js";
+import {
+  validateObjectIdParam,
+  validatePaginationQuery
+} from "../validators/commonValidator.js";
 import {
   updateProfileValidator,
   usernameParamValidator,
@@ -15,12 +23,39 @@ import {
 const router = Router();
 
 const userRepository = new UserRepository();
-const userService = new UserService(userRepository);
+const postRepository = new PostRepository();
+const followRepository = new FollowRepository();
+const likeRepository = new LikeRepository();
+const savedPostRepository = new SavedPostRepository();
+const commentRepository = new CommentRepository();
+const userService = new UserService(userRepository, undefined, {
+  postRepository,
+  followRepository,
+  likeRepository,
+  savedPostRepository,
+  commentRepository
+});
 const userController = new UserController(userService);
 
 router.use(authMiddleware);
 
 router.get("/search", searchUsersValidator, validationMiddleware, userController.searchUsers);
+
+router.get("/suggestions", userController.getSuggestions);
+
+router.get(
+  "/me/saved-posts",
+  validatePaginationQuery,
+  validationMiddleware,
+  userController.getSavedPosts
+);
+
+router.get(
+  "/me/liked-posts",
+  validatePaginationQuery,
+  validationMiddleware,
+  userController.getLikedPosts
+);
 
 router.get(
   "/username/:username",

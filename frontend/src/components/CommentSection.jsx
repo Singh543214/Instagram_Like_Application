@@ -94,17 +94,24 @@ export default function CommentSection({
         text: trimmed
       });
       const created = response?.data?.data?.comment;
+      const serverCount = response?.data?.data?.commentCount;
       if (created) {
         const populated =
           created.userId && typeof created.userId === "object"
             ? created
             : { ...created, userId: user };
+        const nextTotal =
+          typeof serverCount === "number"
+            ? serverCount
+            : (pagination?.total ?? comments.length) + 1;
+
         setComments((prev) => [populated, ...prev]);
-        setPagination((prev) => {
-          const nextTotal = (prev?.total ?? comments.length) + 1;
-          onCountChange?.(nextTotal);
-          return prev ? { ...prev, total: nextTotal } : { page: 1, limit: 20, total: nextTotal, hasMore: false };
-        });
+        setPagination((prev) =>
+          prev
+            ? { ...prev, total: nextTotal }
+            : { page: 1, limit: 20, total: nextTotal, hasMore: false }
+        );
+        onCountChange?.(nextTotal);
       }
       setNewText("");
     } catch (err) {
@@ -158,13 +165,16 @@ export default function CommentSection({
     setSubmitError("");
 
     try {
-      await api.delete(`/comments/${encodeURIComponent(commentId)}`);
+      const response = await api.delete(`/comments/${encodeURIComponent(commentId)}`);
+      const serverCount = response?.data?.data?.commentCount;
+      const nextTotal =
+        typeof serverCount === "number"
+          ? serverCount
+          : Math.max((pagination?.total ?? comments.length) - 1, 0);
+
       setComments((prev) => prev.filter((item) => item._id !== commentId));
-      setPagination((prev) => {
-        const nextTotal = Math.max((prev?.total ?? comments.length) - 1, 0);
-        onCountChange?.(nextTotal);
-        return prev ? { ...prev, total: nextTotal } : null;
-      });
+      setPagination((prev) => (prev ? { ...prev, total: nextTotal } : null));
+      onCountChange?.(nextTotal);
     } catch (err) {
       setSubmitError(getApiErrorMessage(err, "Could not delete comment."));
     } finally {
@@ -173,9 +183,9 @@ export default function CommentSection({
   };
 
   return (
-    <div className="flex flex-col">
+    <div className="flex min-h-full flex-1 flex-col">
       {/* Comments List */}
-      <div className="space-y-4">
+      <div className="flex-1 space-y-4">
         {loading && (
           <div className="space-y-3 py-2" aria-label="Loading comments">
             {[0, 1, 2].map((i) => (
@@ -325,7 +335,7 @@ export default function CommentSection({
       {/* Add Comment Form */}
       <form
         onSubmit={handleAddComment}
-        className="mt-4 border-t border-[#E7E7E7] pt-3"
+        className="mt-auto border-t border-[#E7E7E7] pt-3"
       >
         {submitError && <p className="mb-2 text-[11px] text-red-600">{submitError}</p>}
         <div className="flex items-center gap-2">

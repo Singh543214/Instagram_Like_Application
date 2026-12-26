@@ -123,6 +123,30 @@ class NotificationService {
       unreadCount: 0
     };
   }
+
+  async deleteNotification(notificationId, recipientId) {
+    const notification = await this.notificationRepository.findById(notificationId);
+    if (!notification) {
+      throw new ApiError(404, "Notification not found");
+    }
+
+    if (getId(notification.recipientId) !== recipientId.toString()) {
+      throw new ApiError(403, "You are not authorized to delete this notification");
+    }
+
+    await this.notificationRepository.deleteById(notificationId);
+    const unreadCount = await this.notificationRepository.countUnread(recipientId);
+
+    return { unreadCount };
+  }
+
+  async deleteAllNotifications(recipientId) {
+    const result = await this.notificationRepository.deleteAllByRecipient(recipientId);
+    return {
+      deletedCount: result?.deletedCount ?? 0,
+      unreadCount: 0
+    };
+  }
 }
 
 export default NotificationService;

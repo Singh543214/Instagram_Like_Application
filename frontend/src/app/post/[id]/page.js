@@ -139,19 +139,20 @@ function PostDetailContent() {
 
       <div className="grid grid-cols-1 overflow-hidden rounded-xl border border-[#E8E8E8] bg-white lg:grid-cols-[minmax(0,1fr)_360px]">
         {/* Left: Full Image */}
-        <div className="relative aspect-square w-full bg-[#111111] lg:min-h-[540px]">
+        <div className="flex min-h-[340px] w-full items-center justify-center bg-[#F4F6F8] lg:min-h-[540px]">
           <Image
             src={post.image}
             alt={post.altText || post.caption || `Post by ${username}`}
-            fill
+            width={1200}
+            height={1200}
             sizes="(max-width: 1024px) 100vw, 600px"
-            className="object-contain"
+            className="h-auto max-h-[75vh] w-full object-contain"
             priority
           />
         </div>
 
         {/* Right: Metadata, Actions & Comments slot */}
-        <div className="flex flex-col border-t border-[#E7E7E7] lg:border-l lg:border-t-0">
+        <div className="flex flex-col border-t border-[#E7E7E7] lg:max-h-[75vh] lg:border-l lg:border-t-0">
           {/* Author header */}
           <div className="flex items-center justify-between gap-3 border-b border-[#E7E7E7] px-4 py-3.5">
             <Link href={profileHref} className="flex min-w-0 items-center gap-3">
@@ -223,8 +224,8 @@ function PostDetailContent() {
             </div>
           </div>
 
-          {/* Caption & Comments placeholder area */}
-          <div className="flex-1 space-y-4 overflow-y-auto p-4">
+          {/* Caption & Comments area */}
+          <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
             {post.caption && (
               <div className="flex items-start gap-3">
                 <Link href={profileHref} className="shrink-0">
@@ -267,12 +268,14 @@ function PostDetailContent() {
               </div>
             )}
 
-            <CommentSection
-              postId={post._id}
-              isPostOwner={owner}
-              inputRef={commentInputRef}
-              onCountChange={handleCommentCountChange}
-            />
+            <div className="flex min-h-0 flex-1 flex-col">
+              <CommentSection
+                postId={post._id}
+                isPostOwner={owner}
+                inputRef={commentInputRef}
+                onCountChange={handleCommentCountChange}
+              />
+            </div>
           </div>
 
           {/* Actions footer */}
@@ -284,8 +287,8 @@ function PostDetailContent() {
               showCopiedLabel
             />
             {relativeTime && (
-              <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wide text-[#8A8A8A]">
-                {relativeTime}
+              <p className="mt-1.5 text-[11px] font-medium tracking-wide text-[#8A8A8A]">
+                {/^\d+[mhdw]$/.test(relativeTime) ? `${relativeTime} ago` : relativeTime}
               </p>
             )}
           </div>

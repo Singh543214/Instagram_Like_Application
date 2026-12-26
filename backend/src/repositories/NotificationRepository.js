@@ -62,6 +62,14 @@ class NotificationRepository {
     );
   }
 
+  async deleteById(notificationId) {
+    return Notification.findByIdAndDelete(notificationId);
+  }
+
+  async deleteAllByRecipient(recipientId) {
+    return Notification.deleteMany({ recipientId });
+  }
+
   async deleteMany(filter) {
     return Notification.deleteMany(filter);
   }

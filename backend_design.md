@@ -617,6 +617,8 @@ http://localhost:5000/api
 | GET | `/notifications?page=1&limit=20` | Private | Get notifications with `unreadCount` |
 | PATCH | `/notifications/:id/read` | Private | Mark notification as read |
 | PATCH | `/notifications/read-all` | Private | Mark all notifications as read |
+| DELETE | `/notifications/:id` | Private | Delete a single notification (recipient only) |
+| DELETE | `/notifications` | Private | Delete all notifications for logged-in user |
 
 ## 11. Authentication and Authorization
 

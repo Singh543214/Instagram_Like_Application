@@ -167,14 +167,15 @@ export default function PostCard({ post, onPostUpdated, onPostDeleted }) {
       {/* Post Image */}
       <Link
         href={postHref}
-        className="relative block aspect-square w-full overflow-hidden bg-[#E8E2DC] sm:aspect-[4/3]"
+        className="flex w-full items-center justify-center overflow-hidden bg-[#F4F6F8]"
       >
         <Image
           src={post.image}
           alt={post.altText || post.caption || `Post by ${username}`}
-          fill
+          width={1200}
+          height={1200}
           sizes="(max-width: 640px) 100vw, 620px"
-          className="object-cover"
+          className="h-auto max-h-[680px] w-full object-contain"
         />
       </Link>
 

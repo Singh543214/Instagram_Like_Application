@@ -54,8 +54,10 @@ export default function StoryList() {
   const [modalMode, setModalMode] = useState(null); // "view" | "create" | null
   const [activeGroup, setActiveGroup] = useState(null);
 
-  const fetchStories = useCallback(async () => {
-    setLoading(true);
+  const fetchStories = useCallback(async (silent = false) => {
+    if (!silent) {
+      setLoading(true);
+    }
     try {
       const response = await api.get("/stories/feed");
       const data = response?.data?.data || {};
@@ -63,14 +65,37 @@ export default function StoryList() {
       setRawStories(items);
     } catch {
       // Non-fatal so Home feed stays usable even if stories endpoint is unavailable
-      setRawStories([]);
+      if (!silent) {
+        setRawStories([]);
+      }
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
-    fetchStories();
+    fetchStories(false);
+  }, [fetchStories]);
+
+  // Keep active stories fresh without needing a manual browser refresh
+  useEffect(() => {
+    const syncStories = () => {
+      if (document.visibilityState === "visible") {
+        fetchStories(true);
+      }
+    };
+
+    const intervalId = window.setInterval(syncStories, 20000);
+    window.addEventListener("focus", syncStories);
+    document.addEventListener("visibilitychange", syncStories);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener("focus", syncStories);
+      document.removeEventListener("visibilitychange", syncStories);
+    };
   }, [fetchStories]);
 
   const groups = useMemo(

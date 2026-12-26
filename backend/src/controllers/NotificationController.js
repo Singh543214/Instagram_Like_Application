@@ -28,6 +28,19 @@ class NotificationController {
     const result = await this.notificationService.markAllAsRead(req.user._id);
     return new ApiResponse(200, "All notifications marked as read", result).send(res);
   });
+
+  deleteNotification = asyncHandler(async (req, res) => {
+    const result = await this.notificationService.deleteNotification(
+      req.params.id,
+      req.user._id
+    );
+    return new ApiResponse(200, "Notification deleted successfully", result).send(res);
+  });
+
+  deleteAllNotifications = asyncHandler(async (req, res) => {
+    const result = await this.notificationService.deleteAllNotifications(req.user._id);
+    return new ApiResponse(200, "All notifications deleted successfully", result).send(res);
+  });
 }
 
 export default NotificationController;

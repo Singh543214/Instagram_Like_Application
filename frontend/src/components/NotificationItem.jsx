@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, MessageCircle, UserPlus } from "lucide-react";
+import { Heart, Loader2, MessageCircle, Trash2, UserPlus } from "lucide-react";
 import { formatRelativeTime } from "@/utils/formatDate";
 import Avatar from "./Avatar";
 
@@ -12,7 +12,12 @@ const TYPE_ICON_MAP = {
   follow: { Icon: UserPlus, bg: "bg-[#262626]", fill: false }
 };
 
-export default function NotificationItem({ notification, onRead }) {
+export default function NotificationItem({
+  notification,
+  onRead,
+  onDelete,
+  deleting = false
+}) {
   if (!notification) return null;
 
   const sender =
@@ -52,11 +57,19 @@ export default function NotificationItem({ notification, onRead }) {
     }
   };
 
+  const handleDeleteClick = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!deleting) {
+      onDelete?.(notification._id);
+    }
+  };
+
   return (
     <Link
       href={targetHref}
       onClick={handleClick}
-      className={`flex items-center justify-between gap-3.5 rounded-xl border px-4 py-3 transition ${
+      className={`group flex items-center justify-between gap-3.5 rounded-xl border px-4 py-3 transition ${
         isUnread
           ? "border-[#D6EBFF] bg-[#F4F9FF] hover:bg-[#EAF4FF]"
           : "border-[#E8E8E8] bg-white hover:border-[#DBDBDB]"
@@ -119,6 +132,23 @@ export default function NotificationItem({ notification, onRead }) {
               className="object-cover"
             />
           </div>
+        )}
+
+        {onDelete && (
+          <button
+            type="button"
+            onClick={handleDeleteClick}
+            disabled={deleting}
+            aria-label="Delete notification"
+            title="Delete notification"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#8A8A8A] transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+          >
+            {deleting ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Trash2 className="h-3.5 w-3.5" />
+            )}
+          </button>
         )}
       </div>
     </Link>

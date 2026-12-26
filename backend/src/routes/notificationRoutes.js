@@ -34,4 +34,14 @@ router.patch(
   notificationController.markAsRead
 );
 
+router.delete("/", authMiddleware, notificationController.deleteAllNotifications);
+
+router.delete(
+  "/:id",
+  authMiddleware,
+  validateObjectIdParam("id"),
+  validationMiddleware,
+  notificationController.deleteNotification
+);
+
 export default router;

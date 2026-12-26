@@ -94,6 +94,16 @@ describe("Notification API & Cascades (Part 4)", () => {
         }
         return { modifiedCount };
       }),
+      deleteById: jest.fn(async (id) => {
+        const idx = notifications.findIndex((n) => n._id === id);
+        if (idx === -1) return null;
+        return notifications.splice(idx, 1)[0];
+      }),
+      deleteAllByRecipient: jest.fn(async (recipientId) => {
+        const before = notifications.length;
+        notifications = notifications.filter((n) => n.recipientId !== recipientId);
+        return { deletedCount: before - notifications.length };
+      }),
       deleteMany: jest.fn(async (filter) => {
         const before = notifications.length;
         notifications = notifications.filter(
@@ -113,6 +123,8 @@ describe("Notification API & Cascades (Part 4)", () => {
     testApp.get("/api/notifications", authMiddleware, validatePaginationQuery, validationMiddleware, notificationController.getNotifications);
     testApp.patch("/api/notifications/read-all", authMiddleware, notificationController.markAllAsRead);
     testApp.patch("/api/notifications/:id/read", authMiddleware, validateObjectIdParam("id"), validationMiddleware, notificationController.markAsRead);
+    testApp.delete("/api/notifications", authMiddleware, notificationController.deleteAllNotifications);
+    testApp.delete("/api/notifications/:id", authMiddleware, validateObjectIdParam("id"), validationMiddleware, notificationController.deleteNotification);
     testApp.use(notFoundHandler);
     testApp.use(errorMiddleware);
 
@@ -199,6 +211,50 @@ describe("Notification API & Cascades (Part 4)", () => {
       type: "follow"
     });
     expect(notifications).toHaveLength(0);
+  });
+
+  it("deletes a single notification (owner only) and deletes all for current user", async () => {
+    const n1 = await notificationService.createNotification({
+      recipientId: PRINCE_ID,
+      senderId: ANANYA_ID,
+      type: "follow"
+    });
+    await notificationService.createNotification({
+      recipientId: PRINCE_ID,
+      senderId: ANANYA_ID,
+      type: "like",
+      postId: POST_ID
+    });
+    await notificationService.createNotification({
+      recipientId: ANANYA_ID,
+      senderId: PRINCE_ID,
+      type: "follow"
+    });
+
+    const forbidden = await request(testApp)
+      .delete(`/api/notifications/${n1._id}`)
+      .set("Cookie", ananyaCookie);
+    expect(forbidden.status).toBe(403);
+
+    const delOne = await request(testApp)
+      .delete(`/api/notifications/${n1._id}`)
+      .set("Cookie", princeCookie);
+    expect(delOne.status).toBe(200);
+    expect(delOne.body.data.unreadCount).toBe(1);
+
+    const missing = await request(testApp)
+      .delete(`/api/notifications/${n1._id}`)
+      .set("Cookie", princeCookie);
+    expect(missing.status).toBe(404);
+
+    const delAll = await request(testApp)
+      .delete("/api/notifications")
+      .set("Cookie", princeCookie);
+    expect(delAll.status).toBe(200);
+    expect(delAll.body.data).toEqual({ deletedCount: 1, unreadCount: 0 });
+    // Ananya's notification remains untouched
+    expect(notifications).toHaveLength(1);
+    expect(notifications[0].recipientId).toBe(ANANYA_ID);
   });
 
   it("cascades delete across all relations and Cloudinary assets for Post and Account deletion", async () => {

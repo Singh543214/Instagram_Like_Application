@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Bell, CheckCheck, Loader2 } from "lucide-react";
+import { Bell, CheckCheck, Loader2, Trash2 } from "lucide-react";
 import api from "@/services/api";
 import AppShell from "@/components/AppShell";
 import NotificationItem from "@/components/NotificationItem";
@@ -19,18 +19,22 @@ function NotificationsContent() {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [markingAll, setMarkingAll] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
+  const [clearingAll, setClearingAll] = useState(false);
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
 
   const fetchNotifications = useCallback(
-    async (page = 1, append = false) => {
-      if (append) {
-        setLoadingMore(true);
-      } else {
-        setLoading(true);
+    async (page = 1, append = false, silent = false) => {
+      if (!silent) {
+        if (append) {
+          setLoadingMore(true);
+        } else {
+          setLoading(true);
+        }
+        setError("");
+        setActionError("");
       }
-      setError("");
-      setActionError("");
 
       try {
         const response = await api.get("/notifications", {
@@ -38,17 +42,31 @@ function NotificationsContent() {
         });
         const data = response?.data?.data || {};
         const fetched = data.notifications || [];
-        setNotifications((prev) => (append ? [...prev, ...fetched] : fetched));
-        setPagination(data.pagination || null);
+        setNotifications((prev) => {
+          if (append) return [...prev, ...fetched];
+          if (silent && prev.length > fetched.length) {
+            // Preserve already loaded older pages while prepending any new items
+            const fetchedIds = new Set(fetched.map((n) => n._id));
+            return [...fetched, ...prev.filter((n) => !fetchedIds.has(n._id))];
+          }
+          return fetched;
+        });
+        if (!silent) {
+          setPagination(data.pagination || null);
+        }
         if (typeof data.unreadCount === "number") {
           setUnreadCount(data.unreadCount);
         }
       } catch (err) {
-        if (!append) setNotifications([]);
-        setError(getApiErrorMessage(err, "Unable to load notifications right now."));
+        if (!silent) {
+          if (!append) setNotifications([]);
+          setError(getApiErrorMessage(err, "Unable to load notifications right now."));
+        }
       } finally {
-        setLoading(false);
-        setLoadingMore(false);
+        if (!silent) {
+          setLoading(false);
+          setLoadingMore(false);
+        }
       }
     },
     [setUnreadCount]
@@ -56,6 +74,25 @@ function NotificationsContent() {
 
   useEffect(() => {
     fetchNotifications(1, false);
+  }, [fetchNotifications]);
+
+  // Keep the list live without needing a manual browser refresh
+  useEffect(() => {
+    const syncList = () => {
+      if (document.visibilityState === "visible") {
+        fetchNotifications(1, false, true);
+      }
+    };
+
+    const intervalId = window.setInterval(syncList, 15000);
+    window.addEventListener("focus", syncList);
+    document.addEventListener("visibilitychange", syncList);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener("focus", syncList);
+      document.removeEventListener("visibilitychange", syncList);
+    };
   }, [fetchNotifications]);
 
   const handleMarkRead = async (notificationId) => {
@@ -90,6 +127,50 @@ function NotificationsContent() {
     }
   };
 
+  const handleDeleteOne = async (notificationId) => {
+    if (deletingId || clearingAll) return;
+    const previousList = notifications;
+    const target = notifications.find((item) => item._id === notificationId);
+
+    setDeletingId(notificationId);
+    setActionError("");
+    setNotifications((prev) => prev.filter((item) => item._id !== notificationId));
+    if (target && !target.isRead) {
+      decrementUnread();
+    }
+
+    try {
+      const response = await api.delete(`/notifications/${encodeURIComponent(notificationId)}`);
+      const serverUnread = response?.data?.data?.unreadCount;
+      if (typeof serverUnread === "number") {
+        setUnreadCount(serverUnread);
+      }
+    } catch (err) {
+      setNotifications(previousList);
+      setActionError(getApiErrorMessage(err, "Could not delete notification."));
+      fetchNotifications(1, false, true);
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const handleDeleteAll = async () => {
+    if (clearingAll || notifications.length === 0) return;
+    setClearingAll(true);
+    setActionError("");
+
+    try {
+      await api.delete("/notifications");
+      setNotifications([]);
+      setPagination(null);
+      clearUnread();
+    } catch (err) {
+      setActionError(getApiErrorMessage(err, "Could not clear notifications."));
+    } finally {
+      setClearingAll(false);
+    }
+  };
+
   const handleLoadMore = () => {
     if (!pagination?.hasMore || loadingMore) return;
     fetchNotifications((pagination.page || 1) + 1, true);
@@ -107,20 +188,38 @@ function NotificationsContent() {
           </p>
         </div>
 
-        {notifications.length > 0 && unreadCount > 0 && (
-          <button
-            type="button"
-            onClick={handleMarkAllRead}
-            disabled={markingAll}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#E9F4FF] px-3 py-1.5 text-xs font-semibold text-[#0077CC] transition hover:bg-[#D8ECFF] disabled:opacity-60"
-          >
-            {markingAll ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <CheckCheck className="h-3.5 w-3.5" />
+        {notifications.length > 0 && (
+          <div className="flex items-center gap-2">
+            {unreadCount > 0 && (
+              <button
+                type="button"
+                onClick={handleMarkAllRead}
+                disabled={markingAll || clearingAll}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#E9F4FF] px-3 py-1.5 text-xs font-semibold text-[#0077CC] transition hover:bg-[#D8ECFF] disabled:opacity-60"
+              >
+                {markingAll ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <CheckCheck className="h-3.5 w-3.5" />
+                )}
+                Mark all as read
+              </button>
             )}
-            Mark all as read
-          </button>
+
+            <button
+              type="button"
+              onClick={handleDeleteAll}
+              disabled={clearingAll || markingAll}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FEF2F2] px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-100 disabled:opacity-60"
+            >
+              {clearingAll ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Trash2 className="h-3.5 w-3.5" />
+              )}
+              Delete all
+            </button>
+          </div>
         )}
       </div>
 
@@ -157,6 +256,8 @@ function NotificationsContent() {
               key={item._id}
               notification={item}
               onRead={handleMarkRead}
+              onDelete={handleDeleteOne}
+              deleting={deletingId === item._id}
             />
           ))}
 

@@ -7,6 +7,7 @@ import api from "@/services/api";
 import AppShell from "@/components/AppShell";
 import Avatar from "@/components/Avatar";
 import PostCard from "@/components/PostCard";
+import StoryList from "@/components/StoryList";
 import SuggestedUsers from "@/components/SuggestedUsers";
 import ErrorMessage from "@/components/ErrorMessage";
 import { PostCardSkeleton } from "@/components/LoadingSkeleton";
@@ -71,6 +72,8 @@ function HomeContent() {
     <div className="mx-auto flex w-full max-w-[1040px] gap-10 px-0 py-4 sm:px-4 md:px-6 md:py-6 lg:px-10">
       {/* Main Feed Column */}
       <div className="min-w-0 flex-1 max-w-[620px]">
+        <StoryList />
+
         {loading && (
           <div className="px-4 sm:px-0">
             <PostCardSkeleton count={2} />

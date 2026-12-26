@@ -12,12 +12,14 @@ import {
   User
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useNotifications } from "@/context/NotificationContext";
 import Avatar from "./Avatar";
 
 export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, logout } = useAuth();
+  const { unreadCount } = useNotifications();
 
   const profileHref = user?.username ? `/profile/${user.username}` : "/";
 
@@ -70,6 +72,7 @@ export default function Sidebar() {
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = item.match(pathname);
+            const showBadge = item.label === "Notifications" && unreadCount > 0;
 
             return (
               <Link
@@ -82,11 +85,24 @@ export default function Sidebar() {
                     : "font-medium text-[#262626] hover:bg-[#F7F8FA]"
                 }`}
               >
-                <Icon
-                  className="h-[22px] w-[22px] shrink-0 transition group-hover:scale-105"
-                  strokeWidth={isActive ? 2.4 : 1.8}
-                />
-                <span className="hidden lg:inline">{item.label}</span>
+                <span className="relative shrink-0">
+                  <Icon
+                    className="h-[22px] w-[22px] transition group-hover:scale-105"
+                    strokeWidth={isActive ? 2.4 : 1.8}
+                  />
+                  {showBadge && (
+                    <span
+                      aria-label={`${unreadCount} unread notifications`}
+                      className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#ED4956]"
+                    />
+                  )}
+                </span>
+                <span className="hidden flex-1 lg:inline">{item.label}</span>
+                {showBadge && (
+                  <span className="hidden rounded-full bg-[#ED4956] px-1.5 py-0.5 text-[10px] font-bold leading-none text-white lg:inline-flex">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                )}
               </Link>
             );
           })}

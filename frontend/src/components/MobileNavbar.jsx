@@ -4,10 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Heart, Home, PlusSquare, Search, User } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useNotifications } from "@/context/NotificationContext";
 
 export default function MobileNavbar() {
   const pathname = usePathname();
   const { user } = useAuth();
+  const { unreadCount } = useNotifications();
 
   const profileHref = user?.username ? `/profile/${user.username}` : "/";
 
@@ -42,17 +44,25 @@ export default function MobileNavbar() {
       {items.map((item) => {
         const Icon = item.icon;
         const isActive = item.match(pathname);
+        const showBadge = item.label === "Notifications" && unreadCount > 0;
 
         return (
           <Link
             key={item.label}
             href={item.href}
-            aria-label={item.label}
+            aria-label={
+              showBadge ? `${item.label} (${unreadCount} unread)` : item.label
+            }
             className={`flex h-full flex-1 items-center justify-center transition ${
               isActive ? "text-[#262626]" : "text-[#777777]"
             }`}
           >
-            <Icon className="h-[22px] w-[22px]" strokeWidth={isActive ? 2.4 : 1.8} />
+            <span className="relative">
+              <Icon className="h-[22px] w-[22px]" strokeWidth={isActive ? 2.4 : 1.8} />
+              {showBadge && (
+                <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full border border-white bg-[#ED4956]" />
+              )}
+            </span>
           </Link>
         );
       })}

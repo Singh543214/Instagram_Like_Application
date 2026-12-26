@@ -1,26 +1,188 @@
 "use client";
 
-import { Heart } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Bell, CheckCheck, Loader2 } from "lucide-react";
+import api from "@/services/api";
 import AppShell from "@/components/AppShell";
+import NotificationItem from "@/components/NotificationItem";
+import ErrorMessage from "@/components/ErrorMessage";
+import { UserListSkeleton } from "@/components/LoadingSkeleton";
+import { useNotifications } from "@/context/NotificationContext";
+import { getApiErrorMessage } from "@/utils/apiError";
+
+function NotificationsContent() {
+  const { unreadCount, setUnreadCount, decrementUnread, clearUnread } =
+    useNotifications();
+
+  const [notifications, setNotifications] = useState([]);
+  const [pagination, setPagination] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [markingAll, setMarkingAll] = useState(false);
+  const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
+
+  const fetchNotifications = useCallback(
+    async (page = 1, append = false) => {
+      if (append) {
+        setLoadingMore(true);
+      } else {
+        setLoading(true);
+      }
+      setError("");
+      setActionError("");
+
+      try {
+        const response = await api.get("/notifications", {
+          params: { page, limit: 20 }
+        });
+        const data = response?.data?.data || {};
+        const fetched = data.notifications || [];
+        setNotifications((prev) => (append ? [...prev, ...fetched] : fetched));
+        setPagination(data.pagination || null);
+        if (typeof data.unreadCount === "number") {
+          setUnreadCount(data.unreadCount);
+        }
+      } catch (err) {
+        if (!append) setNotifications([]);
+        setError(getApiErrorMessage(err, "Unable to load notifications right now."));
+      } finally {
+        setLoading(false);
+        setLoadingMore(false);
+      }
+    },
+    [setUnreadCount]
+  );
+
+  useEffect(() => {
+    fetchNotifications(1, false);
+  }, [fetchNotifications]);
+
+  const handleMarkRead = async (notificationId) => {
+    setNotifications((prev) =>
+      prev.map((item) =>
+        item._id === notificationId ? { ...item, isRead: true } : item
+      )
+    );
+    decrementUnread();
+
+    try {
+      await api.patch(`/notifications/${encodeURIComponent(notificationId)}/read`);
+    } catch (err) {
+      setActionError(getApiErrorMessage(err, "Could not mark notification as read."));
+      fetchNotifications(1, false);
+    }
+  };
+
+  const handleMarkAllRead = async () => {
+    if (markingAll || unreadCount === 0) return;
+    setMarkingAll(true);
+    setActionError("");
+
+    try {
+      await api.patch("/notifications/read-all");
+      setNotifications((prev) => prev.map((item) => ({ ...item, isRead: true })));
+      clearUnread();
+    } catch (err) {
+      setActionError(getApiErrorMessage(err, "Could not mark all notifications as read."));
+    } finally {
+      setMarkingAll(false);
+    }
+  };
+
+  const handleLoadMore = () => {
+    if (!pagination?.hasMore || loadingMore) return;
+    fetchNotifications((pagination.page || 1) + 1, true);
+  };
+
+  return (
+    <div className="mx-auto w-full max-w-[680px] px-4 py-6 md:px-6 lg:px-10">
+      {/* Summary Header */}
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <div>
+          <p className="text-xs font-medium text-[#8A8A8A]">
+            {unreadCount > 0
+              ? `${unreadCount} unread ${unreadCount === 1 ? "notification" : "notifications"}`
+              : "You're all caught up"}
+          </p>
+        </div>
+
+        {notifications.length > 0 && unreadCount > 0 && (
+          <button
+            type="button"
+            onClick={handleMarkAllRead}
+            disabled={markingAll}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#E9F4FF] px-3 py-1.5 text-xs font-semibold text-[#0077CC] transition hover:bg-[#D8ECFF] disabled:opacity-60"
+          >
+            {markingAll ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <CheckCheck className="h-3.5 w-3.5" />
+            )}
+            Mark all as read
+          </button>
+        )}
+      </div>
+
+      {actionError && <ErrorMessage message={actionError} className="mb-4" />}
+
+      {loading && <UserListSkeleton count={5} />}
+
+      {!loading && error && (
+        <ErrorMessage
+          variant="card"
+          title="Notifications unavailable"
+          message={error}
+          onRetry={() => fetchNotifications(1, false)}
+        />
+      )}
+
+      {!loading && !error && notifications.length === 0 && (
+        <div className="flex flex-col items-center justify-center rounded-xl border border-[#E8E8E8] bg-white px-6 py-16 text-center">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#F1F2F4] text-[#8A8A8A]">
+            <Bell className="h-5 w-5" strokeWidth={1.8} />
+          </div>
+          <h2 className="text-sm font-semibold text-[#262626]">No notifications yet</h2>
+          <p className="mt-1 max-w-xs text-xs text-[#8A8A8A]">
+            When someone follows you, likes your post, or leaves a comment, you&apos;ll see it
+            here.
+          </p>
+        </div>
+      )}
+
+      {!loading && !error && notifications.length > 0 && (
+        <div className="space-y-2.5">
+          {notifications.map((item) => (
+            <NotificationItem
+              key={item._id}
+              notification={item}
+              onRead={handleMarkRead}
+            />
+          ))}
+
+          {pagination?.hasMore && (
+            <div className="pt-3 text-center">
+              <button
+                type="button"
+                onClick={handleLoadMore}
+                disabled={loadingMore}
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EFEFEF] px-6 text-xs font-semibold text-[#262626] transition hover:bg-[#E4E4E4] disabled:opacity-60"
+              >
+                {loadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                {loadingMore ? "Loading..." : "Load more"}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function NotificationsPage() {
   return (
     <AppShell title="Notifications">
-      <div className="mx-auto w-full max-w-[680px] px-4 py-12 md:px-6 lg:px-10">
-        <div className="flex flex-col items-center justify-center rounded-xl border border-[#E8E8E8] bg-white px-6 py-14 text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#E9F4FF] text-[#0077CC]">
-            <Heart className="h-6 w-6" strokeWidth={1.8} />
-          </div>
-          <h2 className="text-base font-bold text-[#262626]">
-            Notifications are coming in Part 4
-          </h2>
-          <p className="mt-1 max-w-sm text-xs leading-relaxed text-[#8A8A8A]">
-            Follow, like, and comment activity alerts with read/unread controls will be connected
-            in Part 4.
-          </p>
-        </div>
-      </div>
+      <NotificationsContent />
     </AppShell>
   );
 }
-

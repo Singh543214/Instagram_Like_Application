@@ -332,7 +332,7 @@ Frontend implementation is divided into four sequential, end-to-end deliverable 
 | **Part 1** | Foundation, Design System, Auth & User Management | Backend Part 1 (`Completed`) | `Completed` | Next.js setup, design tokens, Axios + `AuthContext`, shell layout, `/login`, `/register`, `/search`, `/profile/[username]`, `EditProfileModal` |
 | **Part 2** | Posts, Home Feed, Explore & Post Detail | Backend Part 2 (`Pending`) | `Completed` | `/create`, `CreatePostForm`, `PostCard`, `PostGrid`, `EditPostModal`, `/` feed, `/explore` (4 filters + masonry grid), `/post/[id]`, Profile `POSTS` tab |
 | **Part 3** | Social Interactions | Backend Part 3 (`Pending`) | `Completed` | `FollowButton`, `PostActions`, `CommentSection`, `SuggestedUsers`, `UserListModal`, Follow/Unfollow toggles, Profile `SAVED` & `LIKED` tabs |
-| **Part 4** | Stories, Notifications & Final Polish | Backend Part 4 (`Pending`) | `Pending` | `StoryList` + viewer/upload modal, `NotificationItem`, `/notifications`, unread badge, responsive QA & final hardening |
+| **Part 4** | Stories, Notifications & Final Polish | Backend Part 4 (`Pending`) | `Completed` | `NotificationContext`, `StoryList` + `StoryModal`, `NotificationItem`, `/notifications`, unread badge, responsive QA & final polish |
 
 ---
 
@@ -435,7 +435,7 @@ Frontend implementation is divided into four sequential, end-to-end deliverable 
 
 ---
 
-### Part 4 – Stories, Notifications & Final Polish (`Pending`)
+### Part 4 – Stories, Notifications & Final Polish (`Completed`)
 
 - **Backend dependency:** Backend Part 4 (`stories`, `notifications`, full deletion cascades).
 - **Goal:** Complete the MVP with 24-hour image stories, activity notifications with unread tracking, and comprehensive responsive/accessibility/edge-case verification across the entire app.

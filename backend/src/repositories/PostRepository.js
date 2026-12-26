@@ -58,6 +58,14 @@ class PostRepository {
     return Post.countDocuments({ userId });
   }
 
+  async findAllByUser(userId) {
+    return Post.find({ userId }).select("_id imagePublicId").lean();
+  }
+
+  async deleteByUser(userId) {
+    return Post.deleteMany({ userId });
+  }
+
   async findFeed(authorIds, { page = 1, limit = 10 } = {}) {
     const filter = { userId: { $in: authorIds } };
     const skip = (page - 1) * limit;

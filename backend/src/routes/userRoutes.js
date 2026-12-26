@@ -5,6 +5,8 @@ import FollowRepository from "../repositories/FollowRepository.js";
 import LikeRepository from "../repositories/LikeRepository.js";
 import SavedPostRepository from "../repositories/SavedPostRepository.js";
 import CommentRepository from "../repositories/CommentRepository.js";
+import StoryRepository from "../repositories/StoryRepository.js";
+import NotificationRepository from "../repositories/NotificationRepository.js";
 import UserService from "../services/UserService.js";
 import UserController from "../controllers/UserController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
@@ -28,12 +30,16 @@ const followRepository = new FollowRepository();
 const likeRepository = new LikeRepository();
 const savedPostRepository = new SavedPostRepository();
 const commentRepository = new CommentRepository();
+const storyRepository = new StoryRepository();
+const notificationRepository = new NotificationRepository();
 const userService = new UserService(userRepository, undefined, {
   postRepository,
   followRepository,
   likeRepository,
   savedPostRepository,
-  commentRepository
+  commentRepository,
+  storyRepository,
+  notificationRepository
 });
 const userController = new UserController(userService);
 

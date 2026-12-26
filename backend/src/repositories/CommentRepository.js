@@ -82,6 +82,11 @@ class CommentRepository {
     return Comment.deleteMany({ postId });
   }
 
+  async deleteByPostIds(postIds) {
+    if (!postIds || postIds.length === 0) return null;
+    return Comment.deleteMany({ postId: { $in: postIds } });
+  }
+
   async deleteByUser(userId) {
     return Comment.deleteMany({ userId });
   }

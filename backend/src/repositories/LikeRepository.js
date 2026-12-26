@@ -112,6 +112,11 @@ class LikeRepository {
     return Like.deleteMany({ postId });
   }
 
+  async deleteByPostIds(postIds) {
+    if (!postIds || postIds.length === 0) return null;
+    return Like.deleteMany({ postId: { $in: postIds } });
+  }
+
   async deleteByUser(userId) {
     return Like.deleteMany({ userId });
   }

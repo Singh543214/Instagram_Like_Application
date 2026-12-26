@@ -27,9 +27,16 @@ export const validateEnv = () => {
   }
 };
 
+const isPlaceholderValue = (value) =>
+  !value || /^(your_|replace_)/i.test(value.trim());
+
 export const isCloudinaryConfigured = () => {
   const { cloudName, apiKey, apiSecret } = env.cloudinary;
-  return Boolean(cloudName && apiKey && apiSecret);
+  return (
+    !isPlaceholderValue(cloudName) &&
+    !isPlaceholderValue(apiKey) &&
+    !isPlaceholderValue(apiSecret)
+  );
 };
 
 export default env;

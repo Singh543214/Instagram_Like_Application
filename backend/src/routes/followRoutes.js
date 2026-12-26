@@ -1,7 +1,9 @@
 import { Router } from "express";
 import FollowRepository from "../repositories/FollowRepository.js";
 import UserRepository from "../repositories/UserRepository.js";
+import NotificationRepository from "../repositories/NotificationRepository.js";
 import FollowService from "../services/FollowService.js";
+import NotificationService from "../services/NotificationService.js";
 import FollowController from "../controllers/FollowController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import validationMiddleware from "../middleware/validationMiddleware.js";
@@ -14,7 +16,13 @@ const router = Router();
 
 const followRepository = new FollowRepository();
 const userRepository = new UserRepository();
-const followService = new FollowService(followRepository, userRepository);
+const notificationRepository = new NotificationRepository();
+const notificationService = new NotificationService(notificationRepository);
+const followService = new FollowService(
+  followRepository,
+  userRepository,
+  notificationService
+);
 const followController = new FollowController(followService);
 
 router.post(

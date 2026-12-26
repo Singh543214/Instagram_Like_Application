@@ -5,6 +5,7 @@ import FollowRepository from "../repositories/FollowRepository.js";
 import LikeRepository from "../repositories/LikeRepository.js";
 import SavedPostRepository from "../repositories/SavedPostRepository.js";
 import CommentRepository from "../repositories/CommentRepository.js";
+import NotificationRepository from "../repositories/NotificationRepository.js";
 import PostService from "../services/PostService.js";
 import PostController from "../controllers/PostController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
@@ -29,11 +30,13 @@ const followRepository = new FollowRepository();
 const likeRepository = new LikeRepository();
 const savedPostRepository = new SavedPostRepository();
 const commentRepository = new CommentRepository();
+const notificationRepository = new NotificationRepository();
 const postService = new PostService(postRepository, userRepository, undefined, {
   followRepository,
   likeRepository,
   savedPostRepository,
-  commentRepository
+  commentRepository,
+  notificationRepository
 });
 const postController = new PostController(postService);
 

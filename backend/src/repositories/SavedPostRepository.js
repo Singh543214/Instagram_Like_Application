@@ -61,6 +61,11 @@ class SavedPostRepository {
     return SavedPost.deleteMany({ postId });
   }
 
+  async deleteByPostIds(postIds) {
+    if (!postIds || postIds.length === 0) return null;
+    return SavedPost.deleteMany({ postId: { $in: postIds } });
+  }
+
   async deleteByUser(userId) {
     return SavedPost.deleteMany({ userId });
   }

@@ -918,7 +918,7 @@ Backend implementation is divided into four sequential parts:
 - User profile enrichment (`followersCount`, `followingCount`, `postsCount`, `isFollowing`), `GET /users/suggestions`, `GET /users/me/saved-posts`, and `GET /users/me/liked-posts`.
 - Automated tests (`tests/like.test.js`, `tests/savedPost.test.js`, `tests/comment.test.js`, `tests/follow.test.js`).
 
-### Part 4 – Stories, Notifications, Cascades & Hardening (`Pending`)
+### Part 4 – Stories, Notifications, Cascades & Hardening (`Completed`)
 
 - `Story` model (24-hour MongoDB TTL index on `expiresAt`), repository, service, controller, and routes (`POST /stories`, `GET /stories/feed`, `DELETE /stories/:id`).
 - `Notification` model, repository, service, controller, and routes (`GET /notifications`, mark read, mark all read) with self-notification guards, deduplication, and cleanup on unlike/unfollow/comment deletion.

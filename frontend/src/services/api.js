@@ -8,5 +8,13 @@ const api = axios.create({
   }
 });
 
+// Ensure browsers auto-attach the multipart boundary on FormData uploads
+api.interceptors.request.use((config) => {
+  if (typeof FormData !== "undefined" && config.data instanceof FormData && config.headers) {
+    delete config.headers["Content-Type"];
+  }
+  return config;
+});
+
 export default api;
 

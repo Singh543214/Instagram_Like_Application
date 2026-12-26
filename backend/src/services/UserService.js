@@ -16,6 +16,8 @@ class UserService {
     this.likeRepository = socialDeps.likeRepository || null;
     this.savedPostRepository = socialDeps.savedPostRepository || null;
     this.commentRepository = socialDeps.commentRepository || null;
+    this.storyRepository = socialDeps.storyRepository || null;
+    this.notificationRepository = socialDeps.notificationRepository || null;
   }
 
   async enrichProfile(user, currentUserId = null) {
@@ -237,13 +239,68 @@ class UserService {
       throw new ApiError(404, "User not found");
     }
 
-    if (user.profileImagePublicId) {
-      await this.mediaService.deleteImage(user.profileImagePublicId).catch(() => {});
+    const [userPosts, userStories] = await Promise.all([
+      this.postRepository?.findAllByUser ? this.postRepository.findAllByUser(userId) : [],
+      this.storyRepository?.findAllByUser ? this.storyRepository.findAllByUser(userId) : []
+    ]);
+
+    const postIds = userPosts.map((post) => post._id);
+    const assetPublicIds = [
+      user.profileImagePublicId,
+      ...userPosts.map((post) => post.imagePublicId),
+      ...userStories.map((story) => story.imagePublicId)
+    ].filter(Boolean);
+
+    const cascadeTasks = [];
+
+    if (postIds.length > 0) {
+      if (this.likeRepository?.deleteByPostIds) {
+        cascadeTasks.push(this.likeRepository.deleteByPostIds(postIds));
+      }
+      if (this.savedPostRepository?.deleteByPostIds) {
+        cascadeTasks.push(this.savedPostRepository.deleteByPostIds(postIds));
+      }
+      if (this.commentRepository?.deleteByPostIds) {
+        cascadeTasks.push(this.commentRepository.deleteByPostIds(postIds));
+      }
+      if (this.notificationRepository?.deleteByPostIds) {
+        cascadeTasks.push(this.notificationRepository.deleteByPostIds(postIds));
+      }
     }
 
-    // Parts 2-4 extend this method to cascade delete Posts, Likes, SavedPosts,
-    // Comments, Follows, Stories, and Notifications owned by or referencing this user.
+    if (this.likeRepository?.deleteByUser) {
+      cascadeTasks.push(this.likeRepository.deleteByUser(userId));
+    }
+    if (this.savedPostRepository?.deleteByUser) {
+      cascadeTasks.push(this.savedPostRepository.deleteByUser(userId));
+    }
+    if (this.commentRepository?.deleteByUser) {
+      cascadeTasks.push(this.commentRepository.deleteByUser(userId));
+    }
+    if (this.followRepository?.deleteByUser) {
+      cascadeTasks.push(this.followRepository.deleteByUser(userId));
+    }
+    if (this.notificationRepository?.deleteByUser) {
+      cascadeTasks.push(this.notificationRepository.deleteByUser(userId));
+    }
+    if (this.storyRepository?.deleteByUser) {
+      cascadeTasks.push(this.storyRepository.deleteByUser(userId));
+    }
+    if (this.postRepository?.deleteByUser) {
+      cascadeTasks.push(this.postRepository.deleteByUser(userId));
+    }
+
+    if (cascadeTasks.length > 0) {
+      await Promise.all(cascadeTasks);
+    }
+
     await this.userRepository.deleteById(userId);
+
+    if (assetPublicIds.length > 0) {
+      await Promise.all(
+        assetPublicIds.map((publicId) => this.mediaService.deleteImage(publicId).catch(() => {}))
+      );
+    }
   }
 }
 

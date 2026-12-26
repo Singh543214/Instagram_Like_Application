@@ -2,7 +2,9 @@ import { Router } from "express";
 import LikeRepository from "../repositories/LikeRepository.js";
 import PostRepository from "../repositories/PostRepository.js";
 import FollowRepository from "../repositories/FollowRepository.js";
+import NotificationRepository from "../repositories/NotificationRepository.js";
 import LikeService from "../services/LikeService.js";
+import NotificationService from "../services/NotificationService.js";
 import LikeController from "../controllers/LikeController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import validationMiddleware from "../middleware/validationMiddleware.js";
@@ -16,7 +18,9 @@ const router = Router();
 const likeRepository = new LikeRepository();
 const postRepository = new PostRepository();
 const followRepository = new FollowRepository();
-const likeService = new LikeService(likeRepository, postRepository);
+const notificationRepository = new NotificationRepository();
+const notificationService = new NotificationService(notificationRepository);
+const likeService = new LikeService(likeRepository, postRepository, notificationService);
 const likeController = new LikeController(likeService, followRepository);
 
 router.post(

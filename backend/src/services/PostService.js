@@ -37,6 +37,7 @@ class PostService {
     this.likeRepository = socialDeps.likeRepository || null;
     this.savedPostRepository = socialDeps.savedPostRepository || null;
     this.commentRepository = socialDeps.commentRepository || null;
+    this.notificationRepository = socialDeps.notificationRepository || null;
   }
 
   async createPost(userId, file, { caption = "", location = "", altText = "" } = {}) {
@@ -117,8 +118,24 @@ class PostService {
       throw new ApiError(403, "You are not authorized to delete this post");
     }
 
-    // Parts 3-4 extend post deletion to cascade delete Likes, SavedPosts,
-    // Comments, and Notifications referencing this post.
+    const cascadeTasks = [];
+    if (this.likeRepository?.deleteByPost) {
+      cascadeTasks.push(this.likeRepository.deleteByPost(postId));
+    }
+    if (this.savedPostRepository?.deleteByPost) {
+      cascadeTasks.push(this.savedPostRepository.deleteByPost(postId));
+    }
+    if (this.commentRepository?.deleteByPost) {
+      cascadeTasks.push(this.commentRepository.deleteByPost(postId));
+    }
+    if (this.notificationRepository?.deleteByPost) {
+      cascadeTasks.push(this.notificationRepository.deleteByPost(postId));
+    }
+
+    if (cascadeTasks.length > 0) {
+      await Promise.all(cascadeTasks);
+    }
+
     await this.postRepository.deleteById(postId);
 
     if (post.imagePublicId) {

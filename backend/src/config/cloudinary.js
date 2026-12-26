@@ -28,6 +28,9 @@ export const uploadImageBuffer = (buffer, folder = "snapspace/uploads") => {
       },
       (error, result) => {
         if (error) {
+          if (!env.isProduction) {
+            console.error("Cloudinary upload error:", error.message || error);
+          }
           return reject(new ApiError(502, "Failed to upload image"));
         }
         return resolve({

@@ -36,6 +36,10 @@ const errorMiddleware = (err, _req, res, _next) => {
     message = "Invalid or expired authentication token";
   }
 
+  if (statusCode >= 500 && env.nodeEnv !== "test") {
+    console.error(`[${statusCode}] ${err.name || "Error"}: ${err.message}`);
+  }
+
   const response = {
     success: false,
     message: statusCode >= 500 && env.isProduction ? "Internal server error" : message

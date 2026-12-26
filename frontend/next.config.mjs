@@ -5,6 +5,8 @@ const backendUrl = process.env.BACKEND_URL
 
 const nextConfig = {
   images: {
+    // Load images directly from Cloudinary CDN (Vercel Services sub-service skips /_next/image)
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
